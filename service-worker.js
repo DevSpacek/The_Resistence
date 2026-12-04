@@ -1,4 +1,4 @@
-const CACHE_NAME = "the-resistance-v14"; // Mobile-first App Shell, 2-step Wizard & Compact Tactical HUD
+const CACHE_NAME = "the-resistance-v15"; // New dual-faction app icon & PWA icon assets
 
 // Detecta automaticamente o caminho base (funciona com GitHub Pages e localhost)
 const getBasePath = () => {
@@ -29,6 +29,11 @@ const urlsToCache = [
 	`${BASE_PATH}images_back/mission-map.png`,
 	`${BASE_PATH}images_back/token-ally.png`,
 	`${BASE_PATH}images_back/token-axis.png`,
+	`${BASE_PATH}icon-192.png`,
+	`${BASE_PATH}icon-512.png`,
+	`${BASE_PATH}icon-maskable-512.png`,
+	`${BASE_PATH}apple-touch-icon.png`,
+	`${BASE_PATH}favicon-32.png`,
 	`${BASE_PATH}manifest.json`,
 ];
 
