@@ -261,7 +261,11 @@ class MultiplayerManager {
 		this.mpVoteSession = data.mpVoteSession || null;
 
 		if (window.displayPlayerRole) {
-			window.displayPlayerRole(this.myRole, data.isLoyaltySwapAlert);
+			window.displayPlayerRole(
+				this.myRole,
+				data.isLoyaltySwapAlert,
+				!data.isLoyaltySwapAlert
+			);
 		}
 		if (window.updateMultiplayerBoardUI) {
 			window.updateMultiplayerBoardUI();
@@ -271,9 +275,35 @@ class MultiplayerManager {
 	handleBoardSync(data) {
 		this.boardState = data.boardState;
 		this.mpVoteSession = data.mpVoteSession || null;
-		if (window.updateMultiplayerBoardUI) {
-			window.updateMultiplayerBoardUI(data.switchedToBoardTab);
+
+		const applySync = () => {
+			if (window.updateMultiplayerBoardUI) {
+				window.updateMultiplayerBoardUI(data.switchedToBoardTab);
+			}
+		};
+
+		const sess = this.mpVoteSession;
+		if (window.TransitionFX && sess && sess.status === "completed") {
+			const sessionKey = `${sess.type}-${sess.round}-${sess.loyaltyCard ? sess.loyaltyCard.label : sess.summary ? sess.summary.fails : "done"}`;
+			if (this._lastAnimatedSessionKey !== sessionKey) {
+				this._lastAnimatedSessionKey = sessionKey;
+				if (sess.type === "mission") {
+					window.TransitionFX.playMissionTally({
+						roundNumber: sess.round || (this.boardState ? this.boardState.currentRound : 1),
+						onComplete: applySync,
+					});
+					return;
+				}
+				if (sess.type === "loyalty_alert") {
+					window.TransitionFX.playDesertorFlip({
+						onComplete: applySync,
+					});
+					return;
+				}
+			}
 		}
+
+		applySync();
 	}
 
 	broadcastPlayerList() {
@@ -382,7 +412,7 @@ class MultiplayerManager {
 			if (player.peerId === this.myPeerId) {
 				this.myRole = role;
 				if (window.displayPlayerRole) {
-					window.displayPlayerRole(role, false);
+					window.displayPlayerRole(role, false, true);
 				}
 			} else {
 				const conn = this.connections.get(player.peerId);
@@ -722,10 +752,17 @@ document.addEventListener("DOMContentLoaded", () => {
 		try {
 			btnCreateRoom.disabled = true;
 			btnCreateRoom.textContent = "⏳ Criando Sala...";
+			if (window.TransitionFX) {
+				window.TransitionFX.showConnecting(
+					"CRIANDO SALA DE OPERAÇÕES",
+					"Abrindo canal seguro e gerando código da sala..."
+				);
+			}
 
 			await multiplayerManager.init(playerName);
 			const roomCode = multiplayerManager.createRoom();
 
+			if (window.TransitionFX) window.TransitionFX.hide();
 			btnCreateRoom.disabled = false;
 			btnCreateRoom.textContent = "🏠 Criar Sala (Host)";
 
@@ -734,6 +771,7 @@ document.addEventListener("DOMContentLoaded", () => {
 			generateQRCode(roomCode);
 			updateHostUI();
 		} catch (error) {
+			if (window.TransitionFX) window.TransitionFX.hide(true);
 			btnCreateRoom.disabled = false;
 			btnCreateRoom.textContent = "🏠 Criar Sala (Host)";
 			alert("Erro ao criar sala: " + error.message);
@@ -764,12 +802,22 @@ document.addEventListener("DOMContentLoaded", () => {
 		try {
 			btnConnect.disabled = true;
 			showJoinStatus("Inicializando comunicação criptografada...", "connecting");
+			if (window.TransitionFX) {
+				window.TransitionFX.showConnecting(
+					"CONECTANDO À SALA",
+					"Inicializando comunicação criptografada..."
+				);
+			}
 
 			await multiplayerManager.init(playerName);
 			showJoinStatus("Conectando à sala de operações...", "connecting");
+			if (window.TransitionFX) {
+				window.TransitionFX.updateConnecting("Sincronizando com o Host da partida...");
+			}
 
 			await multiplayerManager.joinRoom(roomCode);
 
+			if (window.TransitionFX) window.TransitionFX.hide();
 			btnConnect.disabled = false;
 			hideJoinStatus();
 
@@ -778,6 +826,7 @@ document.addEventListener("DOMContentLoaded", () => {
 				multiplayerManager.roomCode;
 			updateWaitingRoomUI();
 		} catch (error) {
+			if (window.TransitionFX) window.TransitionFX.hide(true);
 			btnConnect.disabled = false;
 			showJoinStatus(error.message || "Falha ao conectar", "disconnected");
 		}
@@ -958,7 +1007,11 @@ document.addEventListener("DOMContentLoaded", () => {
 	});
 
 	// Display Player Role Card with full allies list & character tips!
-	window.displayPlayerRole = function (role, isLoyaltySwapAlert = false) {
+	window.displayPlayerRole = function (
+		role,
+		isLoyaltySwapAlert = false,
+		playIntroAnim = false
+	) {
 		const roleCard = document.getElementById("playerRoleCard");
 		roleCard.classList.remove("hidden");
 		playerRoleHiddenCover.classList.add("hidden");
@@ -997,15 +1050,30 @@ document.addEventListener("DOMContentLoaded", () => {
 			</div>
 		`;
 
-		showScreen(roleRevealScreen);
+		const revealNow = () => {
+			showScreen(roleRevealScreen);
+			if (isLoyaltySwapAlert) {
+				switchMpTab("role");
+				alert(
+					"🔄 TROCA DE LEALDADE! Uma carta de Troca de Lealdade do Desertor foi sorteada! Confira sua nova facção na sua carta!"
+				);
+			} else {
+				switchMpTab("role");
+			}
+		};
 
-		if (isLoyaltySwapAlert) {
-			switchMpTab("role");
-			alert(
-				"🔄 TROCA DE LEALDADE! Uma carta de Troca de Lealdade do Desertor foi sorteada! Confira sua nova facção na sua carta!"
-			);
+		if (playIntroAnim && window.TransitionFX) {
+			const count =
+				(multiplayerManager.boardState && multiplayerManager.boardState.playerCount) ||
+				multiplayerManager.players.size ||
+				5;
+			window.TransitionFX.playGameStart({
+				playerCount: count,
+				mode: "multiplayer",
+				onComplete: revealNow,
+			});
 		} else {
-			switchMpTab("role");
+			revealNow();
 		}
 	};
 

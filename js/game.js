@@ -868,13 +868,12 @@ const GameManager = {
 		bar.id = "globalThemeSwitcher";
 		bar.className = "theme-switcher-bar";
 		bar.innerHTML = `
-			<span class="theme-switcher-label">🎨 Tema Visual:</span>
-			<div class="theme-switcher-pills">
+			<div class="theme-switcher-pills" role="group" aria-label="Tema Visual">
 				<button type="button" class="theme-pill-btn ${current === "fantasy" ? "active" : ""}" data-set-theme="fantasy">
-					🐉 Fantasia RPG / Disney
+					🐉 Fantasia
 				</button>
 				<button type="button" class="theme-pill-btn ${current === "classic" ? "active" : ""}" data-set-theme="classic">
-					🎖️ Clássico Militar
+					🎖️ Clássico
 				</button>
 			</div>
 		`;
@@ -890,10 +889,20 @@ const GameManager = {
 		bar.querySelectorAll("[data-set-theme]").forEach((btn) => {
 			btn.addEventListener("click", () => {
 				const chosen = btn.dataset.setTheme;
-				this.setTheme(chosen);
-				bar.querySelectorAll("[data-set-theme]").forEach((b) => {
-					b.classList.toggle("active", b.dataset.setTheme === chosen);
-				});
+				if (chosen === this.getTheme()) return;
+
+				const applyChosenTheme = () => {
+					this.setTheme(chosen);
+					bar.querySelectorAll("[data-set-theme]").forEach((b) => {
+						b.classList.toggle("active", b.dataset.setTheme === chosen);
+					});
+				};
+
+				if (window.TransitionFX) {
+					window.TransitionFX.playThemeSwitch(chosen, applyChosenTheme);
+				} else {
+					applyChosenTheme();
+				}
 			});
 		});
 	},

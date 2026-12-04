@@ -10,7 +10,7 @@
 	<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 	<title>The Resistance - Operação & Tabuleiro</title>
 	<link rel="manifest" href="manifest.json">
-	<link rel="stylesheet" href="styles.css?v=8">
+	<link rel="stylesheet" href="styles.css?v=14">
 </head>
 
 <body>
@@ -92,14 +92,15 @@
 		</div>
 	</div>
 
-	<script src="js/game.js?v=12"></script>
-	<script src="js/board.js?v=12"></script>
-	<script src="js/reveal.js?v=12"></script>
+	<script src="js/game.js?v=14"></script>
+	<script src="js/transitions.js?v=14"></script>
+	<script src="js/board.js?v=14"></script>
+	<script src="js/reveal.js?v=14"></script>
 	<script>
 		if ("caches" in window) {
 			caches.keys().then((keys) => {
 				keys.forEach((key) => {
-					if (key !== "the-resistance-v9") caches.delete(key);
+					if (key !== "the-resistance-v14") caches.delete(key);
 				});
 			});
 		}

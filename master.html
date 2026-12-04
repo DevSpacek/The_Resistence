@@ -10,70 +10,72 @@
 	<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 	<title>The Resistance - Modo Mestre / Narrador</title>
 	<link rel="manifest" href="manifest.json">
-	<link rel="stylesheet" href="styles.css?v=12">
+	<link rel="stylesheet" href="styles.css?v=14">
 </head>
 
 <body>
 	<div class="container">
-		<header class="compact-header">
+		<header class="compact-header slim-page-header">
 			<div class="header-top-bar">
-				<a href="index.html?v=9" class="btn-nav-back">← Menu Principal</a>
-				<span class="mode-pill master-pill">🎙️ Modo Mestre / Narrador</span>
+				<a href="index.html?v=14" class="btn-nav-back">← Menu</a>
+				<span class="mode-pill master-pill">🎙️ Modo Mestre</span>
 			</div>
 			<h1>THE RESISTANCE</h1>
-			<p class="subtitle">Tabuleiro de Operações, Votações & Cartas (Sem Sorteio de Papéis)</p>
 		</header>
 
-		<main class="setup-screen">
-			<!-- Quick Player Count Bar for Mission Table -->
-			<section class="config-section master-toolbar">
-				<div class="master-count-header" style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px; margin-bottom: 12px;">
-					<div style="flex: 1 1 260px;">
-						<h2 style="margin-bottom: 6px;">Escala da Mesa (<span id="masterCountDisplay">5</span> Jogadores)</h2>
-						<p class="info-text" style="margin-bottom: 0;">Ajuste a quantidade de jogadores para configurar o tamanho das equipes em cada missão e a regra de 2 falhas na 4ª rodada (7+ jogadores).</p>
+		<main class="setup-screen master-main-screen">
+			<!-- Compact 1-Row Player Count Toolbar -->
+			<section class="master-compact-bar">
+				<div class="master-bar-left">
+					<span class="master-bar-label">Mesa (<strong id="masterCountDisplay">5</strong>):</span>
+					<div class="player-selector compact-selector master-pills-row">
+						<button type="button" class="btn-player selected" data-master-players="5">5</button>
+						<button type="button" class="btn-player" data-master-players="6">6</button>
+						<button type="button" class="btn-player" data-master-players="7">7</button>
+						<button type="button" class="btn-player" data-master-players="8">8</button>
+						<button type="button" class="btn-player" data-master-players="9">9</button>
+						<button type="button" class="btn-player" data-master-players="10">10</button>
 					</div>
-					<button type="button" class="btn-secondary btn-danger btn-sm" id="btnMasterTopReset">
-						🔄 Reiniciar Tabuleiro
-					</button>
 				</div>
-				<div class="player-selector compact-selector">
-					<button type="button" class="btn-player selected" data-master-players="5">5</button>
-					<button type="button" class="btn-player" data-master-players="6">6</button>
-					<button type="button" class="btn-player" data-master-players="7">7</button>
-					<button type="button" class="btn-player" data-master-players="8">8</button>
-					<button type="button" class="btn-player" data-master-players="9">9</button>
-					<button type="button" class="btn-player" data-master-players="10">10</button>
-				</div>
+				<button type="button" class="btn-icon-chip btn-icon-danger" id="btnMasterTopReset" title="Reiniciar Tabuleiro">
+					🔄
+				</button>
 			</section>
 
 			<!-- Interactive Tactical Mission Board -->
 			<div id="masterBoardMount"></div>
 
-			<!-- Narrator Script Helper Accordion -->
-			<section class="config-section narrator-script-box">
-				<h2>🎙️ Guia Rápido do Narrador (Fase da Noite)</h2>
-				<p class="info-text">Use este roteiro caso esteja narrando com cartas físicas:</p>
-				<ol class="narrator-steps-list">
-					<li><strong>"Todos fechem os olhos e estendam o punho na mesa."</strong></li>
-					<li><strong>"Espiões (exceto Espião Cego), abram os olhos e reconheçam seus aliados."</strong> <em>(Se houver Desertor Espião, ele apenas levanta o polegar mantendo os olhos abertos ou conforme variante).</em></li>
-					<li><strong>"Espiões, fechem os olhos."</strong></li>
-					<li><strong>"Se houver Comandante: Todos os Espiões (incluindo Espião Cego, mas EXCETO Agente Invisível) levantem o polegar. Comandante, abra os olhos e identifique os Espiões."</strong></li>
-					<li><strong>"Espiões, abaixem o polegar. Comandante, feche os olhos."</strong></li>
-					<li><strong>"Se houver Guarda-Costas: Comandante (e Comandante Falso), levantem o polegar. Guarda-Costas, abra os olhos e veja quem você deve proteger."</strong></li>
-					<li><strong>"Abaixem o polegar e fechem os olhos. Todos podem abrir os olhos — que comece a 1ª Missão!"</strong></li>
-				</ol>
-			</section>
+			<!-- Collapsible Narrator Script Helper -->
+			<details class="config-section narrator-script-box compact-accordion">
+				<summary class="accordion-summary">
+					<span>🎙️ Guia Rápido do Narrador (Fase da Noite)</span>
+					<span class="accordion-chevron">▾</span>
+				</summary>
+				<div class="accordion-body">
+					<p class="info-text">Roteiro caso esteja narrando com cartas físicas:</p>
+					<ol class="narrator-steps-list">
+						<li><strong>"Todos fechem os olhos e estendam o punho na mesa."</strong></li>
+						<li><strong>"Espiões (exceto Espião Cego), abram os olhos e reconheçam seus aliados."</strong></li>
+						<li><strong>"Espiões, fechem os olhos."</strong></li>
+						<li><strong>"Comandante: Espiões (exceto Invisível) levantem o polegar. Comandante, abra os olhos."</strong></li>
+						<li><strong>"Espiões, abaixem o polegar. Comandante, feche os olhos."</strong></li>
+						<li><strong>"Guarda-Costas: Comandante (e Falso) levantem o polegar. Guarda-Costas, abra os olhos."</strong></li>
+						<li><strong>"Todos fechem os olhos e baixem os polegares. Podem abrir — comece a 1ª Missão!"</strong></li>
+					</ol>
+				</div>
+			</details>
 		</main>
 	</div>
 
-	<script src="js/game.js?v=12"></script>
-	<script src="js/board.js?v=12"></script>
+	<script src="js/game.js?v=14"></script>
+	<script src="js/transitions.js?v=14"></script>
+	<script src="js/board.js?v=14"></script>
 	<script>
-		// Auto-purge stale Service Worker caches (v1-v7) so new styles always apply
+		// Auto-purge stale Service Worker caches so new styles always apply
 		if ("caches" in window) {
 			caches.keys().then((keys) => {
 				keys.forEach((key) => {
-					if (key !== "the-resistance-v8") {
+					if (key !== "the-resistance-v14") {
 						caches.delete(key);
 					}
 				});

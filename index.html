@@ -11,15 +11,16 @@
 	<meta name="apple-mobile-web-app-title" content="The Resistance">
 	<title>The Resistance - Quartel General</title>
 	<link rel="manifest" href="manifest.json">
-	<link rel="stylesheet" href="styles.css?v=8">
+	<link rel="stylesheet" href="styles.css?v=14">
 </head>
 
 <body>
-	<div class="container">
-		<header class="hero-header">
+	<div class="container app-shell">
+		<!-- VIEW 1: HOME HUB (Fits cleanly on 1 mobile screen) -->
+		<header class="hero-header home-hub-view" id="homeHubView">
 			<div class="emblem-badge">OPERAÇÃO SECRETA</div>
 			<h1>THE RESISTANCE</h1>
-			<p class="subtitle">Central de Comando, Identidades & Tabuleiro Tático</p>
+			<p class="subtitle">Identidades, Votação & Tabuleiro Tático</p>
 
 			<button class="btn-install" id="btnInstall" style="display: none;">
 				📱 Instalar Aplicativo
@@ -27,201 +28,221 @@
 
 			<!-- Game Mode Selector Cards -->
 			<div class="mode-cards-grid">
-				<a href="#singleDeviceSetup" class="mode-nav-card active-mode">
+				<button type="button" class="mode-nav-card active-mode" id="btnOpenSingleSetup">
 					<span class="mode-card-icon">📱</span>
 					<div class="mode-card-body">
 						<strong>1 Celular (Passar Aparelho)</strong>
-						<span>Sorteio de cartas + Tabuleiro e Votação no mesmo celular</span>
+						<span>Sorteio + Tabuleiro e Votação no mesmo celular</span>
 					</div>
-				</a>
+					<span class="mode-card-arrow">›</span>
+				</button>
 
-				<a href="multiplayer.html?v=12" class="mode-nav-card">
+				<a href="multiplayer.html?v=14" class="mode-nav-card">
 					<span class="mode-card-icon">🌐</span>
 					<div class="mode-card-body">
-						<strong>Multiplayer (Vários Aparelhos)</strong>
-						<span>Cada jogador vê sua carta, aliados e vota no próprio celular</span>
+						<strong>Multiplayer Online</strong>
+						<span>Cada jogador vê sua carta e vota no próprio celular</span>
 					</div>
+					<span class="mode-card-arrow">›</span>
 				</a>
 
-				<a href="master.html?v=12" class="mode-nav-card master-card">
+				<a href="master.html?v=14" class="mode-nav-card master-card">
 					<span class="mode-card-icon">🎙️</span>
 					<div class="mode-card-body">
 						<strong>Modo Mestre / Narrador</strong>
-						<span>Apenas Tabuleiro, Votações e Cartas do Desertor (sem sorteio)</span>
+						<span>Apenas Tabuleiro, Votações e Desertor (sem sorteio)</span>
 					</div>
+					<span class="mode-card-arrow">›</span>
 				</a>
 			</div>
 
-			<div class="utility-links-bar">
-				<a href="como-instalar.html" class="btn-help">❓ Como Instalar</a>
-				<a href="diagnostico-pwa.html" class="btn-help">🔍 Diagnóstico PWA</a>
-				<a href="atualizar-app.html" class="btn-help">🔄 Atualizar App</a>
+			<div class="utility-links-bar compact-utility-bar">
+				<a href="como-instalar.html" class="btn-help">❓ Instalar</a>
+				<a href="diagnostico-pwa.html" class="btn-help">🔍 Diagnóstico</a>
+				<a href="atualizar-app.html" class="btn-help">🔄 Atualizar</a>
 			</div>
 		</header>
 
-		<main class="setup-screen" id="singleDeviceSetup">
-			<div class="section-banner-header">
-				<span class="mode-pill">📱 MODO 1 APARELHO</span>
-				<h2>Configurar Partida Completa</h2>
+		<!-- VIEW 2: SINGLE-DEVICE 2-STEP SETUP WIZARD -->
+		<main class="setup-screen wizard-view hidden" id="singleDeviceSetup">
+			<div class="wizard-topbar">
+				<button type="button" class="btn-nav-back" id="btnBackToHome">← Menu</button>
+				<span class="wizard-title-pill">📱 Configurar 1 Celular</span>
+				<div class="wizard-history-mini">
+					<button type="button" class="btn-icon-chip" id="btnLoadHistory" title="Carregar última configuração">📋</button>
+					<button type="button" class="btn-icon-chip btn-icon-danger" id="btnClearHistory" title="Limpar histórico">🗑️</button>
+				</div>
+			</div>
+			<p class="info-text history-mini-status" id="historyInfo" style="display: none;"></p>
+
+			<!-- 2-Step Segmented Tabs -->
+			<div class="wizard-tabs" role="tablist">
+				<button type="button" class="wizard-tab-btn active" data-wizard-step="1" id="tabStep1">
+					<span class="step-dot">1</span> Agentes
+				</button>
+				<button type="button" class="wizard-tab-btn" data-wizard-step="2" id="tabStep2">
+					<span class="step-dot">2</span> Papéis Especiais <span class="role-count-pill hidden" id="specialCountPill">0</span>
+				</button>
 			</div>
 
-			<!-- History Buttons -->
-			<section class="config-section history-section">
-				<div class="history-buttons">
-					<button type="button" class="btn-secondary" id="btnLoadHistory">
-						📋 Carregar Última Configuração
-					</button>
-					<button type="button" class="btn-secondary btn-danger" id="btnClearHistory">
-						🗑️ Limpar Histórico
-					</button>
-				</div>
-				<p class="info-text" id="historyInfo" style="display: none;"></p>
-			</section>
-
-			<!-- Step 1: Player Count -->
-			<section class="config-section">
-				<h2>1. Número de Jogadores</h2>
-				<div class="player-selector">
-					<button type="button" class="btn-player" data-players="5">5</button>
-					<button type="button" class="btn-player" data-players="6">6</button>
-					<button type="button" class="btn-player" data-players="7">7</button>
-					<button type="button" class="btn-player" data-players="8">8</button>
-					<button type="button" class="btn-player" data-players="9">9</button>
-					<button type="button" class="btn-player" data-players="10">10</button>
-				</div>
-			</section>
-
-			<!-- Step 2: Player Names -->
-			<section class="config-section" id="playerNamesSection" style="display: none;">
-				<h2>2. Codinome dos Agentes</h2>
-				<p class="info-text">Digite o nome de cada participante na ordem da roda:</p>
-				<div id="playerNamesContainer" class="player-names-grid">
-					<!-- Dynamic inputs -->
-				</div>
-			</section>
-
-			<!-- Step 3: Special Characters -->
-			<section class="config-section">
-				<h2>3. Personagens Especiais</h2>
-				<p class="info-text">Selecione os módulos e personagens especiais para incluir na missão:</p>
-
-				<div class="characters-grid">
-					<label class="character-option resistance">
-						<input type="checkbox" id="comandante" value="comandante">
-						<div class="character-card">
-							<h3>👑 Comandante</h3>
-							<span class="faction">Resistência</span>
-							<p>Conhece todos os espiões (incluindo Espião Cego, exceto Invisível)</p>
-						</div>
-					</label>
-
-					<label class="character-option resistance">
-						<input type="checkbox" id="guardacostas" value="guardacostas">
-						<div class="character-card">
-							<h3>🛡️ Guarda-Costas</h3>
-							<span class="faction">Resistência</span>
-							<p>Conhece e protege a identidade do Comandante</p>
-						</div>
-					</label>
-
-					<label class="character-option spy">
-						<input type="checkbox" id="assassino" value="assassino">
-						<div class="character-card">
-							<h3>🗡️ Assassino</h3>
-							<span class="faction">Espião</span>
-							<p>Se a Resistência vencer 3 missões, tem 1 tiro para eliminar o Comandante</p>
-						</div>
-					</label>
-
-					<label class="character-option spy">
-						<input type="checkbox" id="espiaocego" value="espiaocego">
-						<div class="character-card">
-							<h3>👁️ Espião Cego</h3>
-							<span class="faction">Espião</span>
-							<p>Não conhece nem é conhecido pelos outros espiões, mas o Comandante o vê</p>
-						</div>
-					</label>
-
-					<label class="character-option spy">
-						<input type="checkbox" id="agenteinvisivel" value="agenteinvisivel">
-						<div class="character-card">
-							<h3>👻 Agente Invisível</h3>
-							<span class="faction">Espião</span>
-							<p>Invisível ao Comandante, mas conhece os outros espiões</p>
-						</div>
-					</label>
-
-					<label class="character-option spy">
-						<input type="checkbox" id="comandantefalso" value="comandantefalso">
-						<div class="character-card">
-							<h3>👹 Comandante Falso</h3>
-							<span class="faction">Espião</span>
-							<p>Se revela ao Guarda-Costas como se fosse o Comandante</p>
-						</div>
-					</label>
-
-					<label class="character-option neutral">
-						<input type="checkbox" id="desertor" value="desertor">
-						<div class="character-card">
-							<h3>🔄 Desertor (Par)</h3>
-							<span class="faction">Ambas Facções</span>
-							<p>1 Resistência + 1 Espião que podem trocar de lado com o Baralho Digital do Desertor</p>
-						</div>
-					</label>
-				</div>
-
-				<!-- Comandante Falso Options -->
-				<div id="comandanteFalsoOptions" class="special-options" style="display: none;">
-					<h3>Opções do Comandante Falso:</h3>
-					<div class="radio-group">
-						<label class="radio-option">
-							<input type="radio" name="comandanteFalsoType" value="doesntKnow" checked>
-							<span>Não conhece os espiões (regra oficial)</span>
-						</label>
-						<label class="radio-option">
-							<input type="radio" name="comandanteFalsoType" value="knows">
-							<span>Conhece os espiões (variante)</span>
-						</label>
+			<!-- STEP 1: Player Count + Compact 2-Column Names -->
+			<div class="wizard-pane" id="wizardStep1">
+				<section class="config-section compact-section">
+					<div class="compact-sec-head">
+						<h2>Jogadores</h2>
+						<span class="sec-hint">5 a 10 agentes</span>
 					</div>
-				</div>
-
-				<!-- Desertor Options -->
-				<div id="desertorOptions" class="special-options" style="display: none;">
-					<h3>Opções do Desertor:</h3>
-					<div class="radio-group">
-						<label class="radio-option">
-							<input type="radio" name="desertorType" value="dontKnow" checked>
-							<span>Desertores NÃO se conhecem (padrão)</span>
-						</label>
-						<label class="radio-option">
-							<input type="radio" name="desertorType" value="knowEachOther">
-							<span>Desertores se conhecem desde o início</span>
-						</label>
+					<div class="player-selector single-row-selector">
+						<button type="button" class="btn-player" data-players="5">5</button>
+						<button type="button" class="btn-player" data-players="6">6</button>
+						<button type="button" class="btn-player" data-players="7">7</button>
+						<button type="button" class="btn-player" data-players="8">8</button>
+						<button type="button" class="btn-player" data-players="9">9</button>
+						<button type="button" class="btn-player" data-players="10">10</button>
 					</div>
-					<p class="info-text" style="margin-top: 10px; color: #d4af37;">
-						🃏 <strong>Baralho de Troca de Lealdade Digital Incluso:</strong> O botão para sortear a carta de mudança do Desertor estará disponível direto no Tabuleiro da partida!
-					</p>
-				</div>
-			</section>
+				</section>
 
-			<div class="game-info" id="gameInfo">
-				<p>Selecione o número de jogadores para continuar</p>
+				<section class="config-section compact-section" id="playerNamesSection" style="display: none;">
+					<div class="compact-sec-head">
+						<h2>Codinomes</h2>
+						<span class="sec-hint">Na ordem da roda</span>
+					</div>
+					<div id="playerNamesContainer" class="player-names-grid compact-names-grid">
+						<!-- Dynamic inputs -->
+					</div>
+				</section>
+
+				<button type="button" class="btn-secondary wizard-next-step-btn" id="btnGoToStep2">
+					Escolher Papéis Especiais (Opcional) →
+				</button>
 			</div>
 
-			<button class="btn-primary btn-start" id="btnStart" disabled>
-				Distribuir Identidades & Abrir Tabuleiro
-			</button>
+			<!-- STEP 2: Compact 2-Column Special Characters -->
+			<div class="wizard-pane hidden" id="wizardStep2">
+				<section class="config-section compact-section">
+					<div class="compact-sec-head">
+						<h2>Personagens Especiais</h2>
+						<span class="sec-hint">Toque para ativar</span>
+					</div>
+
+					<div class="characters-grid compact-characters-grid">
+						<label class="character-option resistance">
+							<input type="checkbox" id="comandante" value="comandante">
+							<div class="character-card">
+								<h3>👑 Comandante</h3>
+								<span class="faction">Resistência</span>
+								<p>Vê todos os espiões (exceto Invisível)</p>
+							</div>
+						</label>
+
+						<label class="character-option resistance">
+							<input type="checkbox" id="guardacostas" value="guardacostas">
+							<div class="character-card">
+								<h3>🛡️ Guarda-Costas</h3>
+								<span class="faction">Resistência</span>
+								<p>Conhece e protege o Comandante</p>
+							</div>
+						</label>
+
+						<label class="character-option spy">
+							<input type="checkbox" id="assassino" value="assassino">
+							<div class="character-card">
+								<h3>🗡️ Assassino</h3>
+								<span class="faction">Espião</span>
+								<p>Tiro final para eliminar o Comandante</p>
+							</div>
+						</label>
+
+						<label class="character-option spy">
+							<input type="checkbox" id="espiaocego" value="espiaocego">
+							<div class="character-card">
+								<h3>👁️ Espião Cego</h3>
+								<span class="faction">Espião</span>
+								<p>Isolado dos outros espiões; Comandante o vê</p>
+							</div>
+						</label>
+
+						<label class="character-option spy">
+							<input type="checkbox" id="agenteinvisivel" value="agenteinvisivel">
+							<div class="character-card">
+								<h3>👻 Invisível</h3>
+								<span class="faction">Espião</span>
+								<p>Oculto do Comandante; vê os espiões</p>
+							</div>
+						</label>
+
+						<label class="character-option spy">
+							<input type="checkbox" id="comandantefalso" value="comandantefalso">
+							<div class="character-card">
+								<h3>👹 Cmd. Falso</h3>
+								<span class="faction">Espião</span>
+								<p>Engana o Guarda-Costas como Comandante</p>
+							</div>
+						</label>
+
+						<label class="character-option neutral full-span-role">
+							<input type="checkbox" id="desertor" value="desertor">
+							<div class="character-card">
+								<h3>🔄 Desertor (Par)</h3>
+								<span class="faction">Ambas Facções</span>
+								<p>1 Resistência + 1 Espião que podem trocar de lado com o Baralho Digital</p>
+							</div>
+						</label>
+					</div>
+
+					<!-- Comandante Falso Options -->
+					<div id="comandanteFalsoOptions" class="special-options" style="display: none;">
+						<h3>Opções do Comandante Falso:</h3>
+						<div class="radio-group">
+							<label class="radio-option">
+								<input type="radio" name="comandanteFalsoType" value="doesntKnow" checked>
+								<span>Não conhece os espiões (oficial)</span>
+							</label>
+							<label class="radio-option">
+								<input type="radio" name="comandanteFalsoType" value="knows">
+								<span>Conhece os espiões (variante)</span>
+							</label>
+						</div>
+					</div>
+
+					<!-- Desertor Options -->
+					<div id="desertorOptions" class="special-options" style="display: none;">
+						<h3>Opções do Desertor:</h3>
+						<div class="radio-group">
+							<label class="radio-option">
+								<input type="radio" name="desertorType" value="dontKnow" checked>
+								<span>Desertores NÃO se conhecem (padrão)</span>
+							</label>
+							<label class="radio-option">
+								<input type="radio" name="desertorType" value="knowEachOther">
+								<span>Desertores se conhecem desde o início</span>
+							</label>
+						</div>
+					</div>
+				</section>
+			</div>
+
+			<!-- Sticky Bottom Summary & CTA Bar -->
+			<div class="wizard-sticky-footer">
+				<div class="game-info compact-game-info" id="gameInfo">
+					<p>5 Jogadores • 3 Resistência vs 2 Espiões</p>
+				</div>
+				<button class="btn-primary btn-start" id="btnStart" disabled>
+					Distribuir Identidades & Abrir Tabuleiro
+				</button>
+			</div>
 		</main>
 	</div>
 
-	<script src="js/game.js?v=12"></script>
-	<script src="js/setup.js?v=12"></script>
+	<script src="js/game.js?v=14"></script>
+	<script src="js/transitions.js?v=14"></script>
+	<script src="js/setup.js?v=14"></script>
 	<script>
-		// Auto-purge old caches from v1-v8 and force service worker refresh
+		// Auto-purge old caches and force service worker refresh
 		if ('caches' in window) {
 			caches.keys().then(keys => {
 				keys.forEach(key => {
-					if (key !== 'the-resistance-v9') {
+					if (key !== 'the-resistance-v14') {
 						caches.delete(key);
 					}
 				});
@@ -269,7 +290,7 @@
 		});
 
 		if ('serviceWorker' in navigator) {
-			navigator.serviceWorker.register('./service-worker.js?v=12').then(reg => {
+			navigator.serviceWorker.register('./service-worker.js?v=14').then(reg => {
 				reg.update();
 			}).catch(err => console.error(err));
 		}

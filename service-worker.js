@@ -1,4 +1,4 @@
-const CACHE_NAME = "the-resistance-v12"; // Standardized Fantasy card borders, faction emblems & Portuguese Mission Map
+const CACHE_NAME = "the-resistance-v14"; // Mobile-first App Shell, 2-step Wizard & Compact Tactical HUD
 
 // Detecta automaticamente o caminho base (funciona com GitHub Pages e localhost)
 const getBasePath = () => {
@@ -17,6 +17,7 @@ const urlsToCache = [
 	`${BASE_PATH}master.html`,
 	`${BASE_PATH}styles.css`,
 	`${BASE_PATH}js/game.js`,
+	`${BASE_PATH}js/transitions.js`,
 	`${BASE_PATH}js/board.js`,
 	`${BASE_PATH}js/setup.js`,
 	`${BASE_PATH}js/reveal.js`,

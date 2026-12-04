@@ -8,25 +8,25 @@
 	<meta name="theme-color" content="#1e3a4c">
 	<title>Multiplayer Online - The Resistance</title>
 	<link rel="manifest" href="manifest.json">
-	<link rel="stylesheet" href="styles.css?v=12">
+	<link rel="stylesheet" href="styles.css?v=14">
 </head>
 
 <body>
 	<div class="container">
-		<header class="compact-header">
+		<header class="compact-header slim-page-header">
 			<div class="header-top-bar">
-				<a href="index.html?v=9" class="btn-nav-back">← Menu Principal</a>
-				<a href="guia-multiplayer.html" class="btn-nav-back">📖 Guia Multiplayer</a>
+				<a href="index.html?v=14" class="btn-nav-back">← Menu</a>
+				<a href="guia-multiplayer.html" class="btn-nav-back">📖 Guia</a>
 			</div>
 			<h1>THE RESISTANCE</h1>
-			<p class="subtitle">Modo Multiplayer Online (Vários Aparelhos)</p>
+			<p class="subtitle">Multiplayer Online</p>
 		</header>
 
 		<main>
 			<!-- 1. Initial Selection Screen -->
 			<section id="selectionScreen" class="room-section">
 				<h2>Central de Operações</h2>
-				<p class="info-text">Conecte vários celulares ou computadores em tempo real.</p>
+				<p class="info-text">Conecte vários celulares em tempo real.</p>
 
 				<div class="input-group">
 					<label for="playerName">Seu Codinome / Nome:</label>
@@ -42,20 +42,25 @@
 					</button>
 				</div>
 
-				<div class="info-box">
-					<p><strong>📡 Como jogar em vários aparelhos:</strong></p>
-					<ul>
-						<li>O anfitrião (Host) cria a sala e compartilha o código ou QR Code</li>
-						<li>Cada jogador entra pelo próprio celular e recebe sua carta com aliados e dicas completas</li>
-						<li>O mini tabuleiro, aprovações de equipe, votação secreta da missão e cartas do Desertor sincronizam automaticamente na tela de todos!</li>
-					</ul>
-				</div>
+				<details class="info-box compact-accordion">
+					<summary class="accordion-summary">
+						<span>📡 Como jogar em vários aparelhos</span>
+						<span class="accordion-chevron">▾</span>
+					</summary>
+					<div class="accordion-body">
+						<ul>
+							<li>O Host cria a sala e compartilha o código ou QR Code</li>
+							<li>Cada jogador recebe sua carta, aliados e dicas no próprio celular</li>
+							<li>Tabuleiro, votações secretas e Desertor sincronizam ao vivo!</li>
+						</ul>
+					</div>
+				</details>
 			</section>
 
 			<!-- 2. Join Room Screen -->
 			<section id="joinScreen" class="room-section hidden">
 				<h2>Entrar na Sala</h2>
-				<p class="info-text">Cole ou digite o código fornecido pelo Host da partida:</p>
+				<p class="info-text">Cole ou digite o código fornecido pelo Host:</p>
 
 				<div class="input-group">
 					<label for="roomCode">Código da Sala:</label>
@@ -75,13 +80,18 @@
 					<p>Conectando...</p>
 				</div>
 
-				<div class="info-box">
-					<p><strong>💡 Dica de Conexão:</strong></p>
-					<ul>
-						<li>Você também pode entrar escaneando o QR Code da tela do Host</li>
-						<li>Certifique-se de que o Host está com a sala aberta</li>
-					</ul>
-				</div>
+				<details class="info-box compact-accordion">
+					<summary class="accordion-summary">
+						<span>💡 Dica de Conexão</span>
+						<span class="accordion-chevron">▾</span>
+					</summary>
+					<div class="accordion-body">
+						<ul>
+							<li>Você também pode entrar escaneando o QR Code da tela do Host</li>
+							<li>Certifique-se de que o Host está com a sala aberta</li>
+						</ul>
+					</div>
+				</details>
 			</section>
 
 			<!-- 3. Host Room Lobby Screen -->
@@ -212,14 +222,15 @@
 	<!-- Include QRCode library -->
 	<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 	<!-- Include game & board logic -->
-	<script src="js/game.js?v=12"></script>
-	<script src="js/board.js?v=12"></script>
-	<script src="js/multiplayer.js?v=12"></script>
+	<script src="js/game.js?v=14"></script>
+	<script src="js/transitions.js?v=14"></script>
+	<script src="js/board.js?v=14"></script>
+	<script src="js/multiplayer.js?v=14"></script>
 	<script>
 		if ("caches" in window) {
 			caches.keys().then((keys) => {
 				keys.forEach((key) => {
-					if (key !== "the-resistance-v8") caches.delete(key);
+					if (key !== "the-resistance-v14") caches.delete(key);
 				});
 			});
 		}

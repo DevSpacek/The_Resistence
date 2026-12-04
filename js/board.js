@@ -73,27 +73,27 @@ class BoardUIController {
 						.map((r, idx) => {
 							const coords = mapNodes[idx];
 							let tokenHTML = "";
-							let badgeText = `M${r.round}: ${r.teamSize} Agentes`;
+							let badgeText = `${r.teamSize} ag.`;
 							if (r.status === "resistance") {
 								tokenHTML = `<img src="${themeAssets.tokenAlly}" alt="Vitória da Resistência" class="hex-token-img token-drop-anim">`;
-								badgeText = `✓ Resistência`;
+								badgeText = `✓ Luz`;
 							} else if (r.status === "spy") {
 								tokenHTML = `<img src="${themeAssets.tokenAxis}" alt="Vitória dos Espiões" class="hex-token-img token-drop-anim">`;
-								badgeText = r.failsCount ? `✖ ${r.failsCount} Falha(s)` : `✖ Sabotada`;
+								badgeText = r.failsCount ? `✖ ${r.failsCount}F` : `✖ Esp.`;
 							} else if (r.status === "current") {
 								tokenHTML = `
 									<div class="hex-current-target">
 										<span class="hex-team-count">${r.teamSize}${r.requiresTwoFails ? "*" : ""}</span>
 									</div>
 								`;
-								badgeText = `▶ Atual (${r.teamSize} Agentes)`;
+								badgeText = `▶ ${r.teamSize} ag.`;
 							} else {
 								tokenHTML = `
 									<div class="hex-pending-target">
 										<span class="hex-team-count-subtle">${r.teamSize}${r.requiresTwoFails ? "*" : ""}</span>
 									</div>
 								`;
-								badgeText = `${r.teamSize} Agentes`;
+								badgeText = `${r.teamSize} ag.`;
 							}
 
 							return `
@@ -106,10 +106,10 @@ class BoardUIController {
 						.join("")}
 				</div>
 
-				<!-- Rejections Track (5 Falcons / Votes) & Current Leader -->
-				<div class="board-meta-strip">
+				<!-- Compact Rejections Track & Current Leader -->
+				<div class="board-meta-strip compact-meta-strip">
 					<div class="leader-box">
-						<span class="meta-label">👑 Líder da Rodada:</span>
+						<span class="meta-label">👑 Líder</span>
 						<div class="leader-controls">
 							<strong class="leader-name">${leaderName}</strong>
 							${
@@ -121,7 +121,7 @@ class BoardUIController {
 					</div>
 
 					<div class="rejection-track-box">
-						<span class="meta-label">Votações Rejeitadas (${bs.rejectedTeamsCount}/5):</span>
+						<span class="meta-label">Rejeições (${bs.rejectedTeamsCount}/5)</span>
 						<div class="rejection-pips">
 							${[1, 2, 3, 4, 5]
 								.map(
@@ -133,7 +133,6 @@ class BoardUIController {
 								)
 								.join("")}
 						</div>
-						<span class="rej-rule-hint">5 equipes rejeitadas = Ponto automático para os Espiões</span>
 					</div>
 				</div>
 		`;
@@ -147,39 +146,38 @@ class BoardUIController {
 			`;
 		}
 
-		// Desertor Loyalty Deck Bar (Always available in Master Mode or when Desertor is enabled)
+		// Phase Content (Primary Round Controls right below map & leader!)
+		if (bs.gameOver) {
+			html += this.renderGameOver(bs);
+		} else {
+			html += this.renderActivePhase(bs, currentRoundObj);
+		}
+
+		// Desertor Loyalty Deck Bar (Compact bar below primary actions)
 		if (bs.hasDesertor || this.mode === "master") {
 			const canDraw = bs.currentRound >= 3;
 			const remainingCards = bs.loyaltyDeck ? bs.loyaltyDeck.length : 5;
 			html += `
-				<div class="desertor-bar ${canDraw ? "active-round" : ""}">
+				<div class="desertor-bar compact-desertor-bar ${canDraw ? "active-round" : ""}">
 					<div class="desertor-bar-info">
-						<span class="desertor-badge">🔄 MODO DESERTOR</span>
+						<span class="desertor-badge">🔄 DESERTOR</span>
 						<p>
 							${
 								bs.currentRound < 3
-									? `Ativo a partir da 3ª Rodada (Rodada atual: ${bs.currentRound})`
-									: `Baralho de Lealdade: <strong>${remainingCards}</strong> carta(s) restante(s)`
+									? `Ativo na 3ª rodada (${remainingCards} cartas)`
+									: `<strong>${remainingCards}</strong> carta(s) • ${bs.swappedCount} troca(s)`
 							}
-							${bs.swappedCount > 0 ? ` • <span class="swap-counter">Trocas ocorridas: ${bs.swappedCount}x</span>` : ""}
 						</p>
 					</div>
 					${
 						this.mode !== "multiplayer-client"
 							? `<button type="button" class="btn-desertor-draw" data-action="draw-desertor">
-									🃏 Sortear Carta do Desertor
+									🃏 Sortear
 							   </button>`
 							: ""
 					}
 				</div>
 			`;
-		}
-
-		// Phase Content
-		if (bs.gameOver) {
-			html += this.renderGameOver(bs);
-		} else {
-			html += this.renderActivePhase(bs, currentRoundObj);
 		}
 
 		html += `</div>`; // close .tactical-board
@@ -247,60 +245,53 @@ class BoardUIController {
 
 	renderOverviewPhase(bs, currentRoundObj) {
 		return `
-			<div class="board-phase-panel">
-				<h3 class="phase-title">📋 Painel de Controle da Rodada ${bs.currentRound}</h3>
-				<p class="phase-subtitle">Gerencie a aprovação da equipe e a votação secreta da missão.</p>
-
+			<div class="board-phase-panel compact-phase-panel">
 				<!-- STEP 1: Team Approval -->
-				<div class="action-card-group">
-					<div class="action-group-header">
+				<div class="action-card-group compact-action-group">
+					<div class="action-group-header compact-ag-head">
 						<span class="step-num">1</span>
-						<div>
-							<h4>Aprovação da Equipe (${currentRoundObj.teamSize} integrantes)</h4>
-							<p>Todos os jogadores votam para aprovar ou rejeitar a equipe proposta pelo Líder.</p>
-						</div>
+						<h4>Aprovação da Equipe (${currentRoundObj.teamSize} agentes)</h4>
 					</div>
-					<div class="action-buttons-row">
+					<div class="action-buttons-row two-col-actions">
 						<button type="button" class="btn-tactical approve" data-action="quick-team-approve">
-							✅ Equipe Aprovada
+							✅ Aprovada
 						</button>
 						<button type="button" class="btn-tactical reject" data-action="quick-team-reject">
-							❌ Equipe Rejeitada (${bs.rejectedTeamsCount}/5)
+							❌ Rejeitada (${bs.rejectedTeamsCount}/5)
 						</button>
 					</div>
 					<div class="action-sub-row">
 						<button type="button" class="btn-secondary btn-sm" data-action="start-pass-team-vote">
-							🗳️ Votação Individual no Aparelho (Passando o Celular)
+							🗳️ Votar no Aparelho (Passar Celular)
 						</button>
 					</div>
 				</div>
 
 				<!-- STEP 2: Secret Mission Execution -->
-				<div class="action-card-group">
-					<div class="action-group-header">
+				<div class="action-card-group compact-action-group">
+					<div class="action-group-header compact-ag-head">
 						<span class="step-num">2</span>
-						<div>
-							<h4>Votação Anônima da Missão (${currentRoundObj.teamSize} cartas)</h4>
-							<p>Os ${currentRoundObj.teamSize} jogadores escalados votam secretamente entre <strong>Sucesso</strong> ou <strong>Sabotar</strong>.</p>
-						</div>
+						<h4>Missão Secreta (${currentRoundObj.teamSize} cartas)</h4>
 					</div>
 					<div class="action-buttons-row">
 						<button type="button" class="btn-primary" data-action="start-mission-pass">
-							🕵️ Iniciar Votação Secreta da Missão (${currentRoundObj.teamSize} Votos)
+							🕵️ Votação Secreta da Missão (${currentRoundObj.teamSize})
 						</button>
 					</div>
 					<div class="manual-outcome-row">
-						<span class="manual-label">Ou registrar resultado direto (jogo físico) / Reiniciar:</span>
+						<span class="manual-label">Registro rápido (cartas físicas):</span>
 						<div class="manual-btns">
 							<button type="button" class="btn-mini-outcome res" data-action="manual-round-res">
-								🛡️ Ponto Resistência
+								🛡️ Resistência
 							</button>
 							<button type="button" class="btn-mini-outcome spy" data-action="manual-round-spy">
-								🗡️ Ponto Espiões
+								🗡️ Espiões
 							</button>
-							<button type="button" class="btn-mini-outcome btn-danger" data-action="reset-board">
-								🔄 Reiniciar Tabuleiro
-							</button>
+							${
+								this.mode !== "master"
+									? `<button type="button" class="btn-mini-outcome btn-danger" data-action="reset-board">🔄 Reiniciar</button>`
+									: ""
+							}
 						</div>
 					</div>
 				</div>
@@ -622,9 +613,21 @@ class BoardUIController {
 				this.passPrivacyHidden = true;
 
 				if (this.collectedMissionVotes.length >= currentRoundObj.teamSize) {
-					this.activePhase = "mission_reveal";
+					const revealNow = () => {
+						this.activePhase = "mission_reveal";
+						this.render();
+					};
+					if (window.TransitionFX) {
+						window.TransitionFX.playMissionTally({
+							roundNumber: bs.currentRound,
+							onComplete: revealNow,
+						});
+					} else {
+						revealNow();
+					}
+				} else {
+					this.render();
 				}
-				this.render();
 				break;
 			}
 
@@ -656,14 +659,22 @@ class BoardUIController {
 				break;
 
 			case "draw-desertor": {
-				const card = GameManager.drawDesertorCard(bs);
-				this.lastLoyaltyCard = card;
-				if (card.type === "swap") {
-					this.swapDesertorRolesIfPresent();
+				const finishDraw = () => {
+					const card = GameManager.drawDesertorCard(bs);
+					this.lastLoyaltyCard = card;
+					if (card.type === "swap") {
+						this.swapDesertorRolesIfPresent();
+					}
+					this.activePhase = "loyalty_card_modal";
+					this.onStateChange(bs, { desertorCard: card });
+					this.render();
+				};
+
+				if (window.TransitionFX) {
+					window.TransitionFX.playDesertorFlip({ onComplete: finishDraw });
+				} else {
+					finishDraw();
 				}
-				this.activePhase = "loyalty_card_modal";
-				this.onStateChange(bs, { desertorCard: card });
-				this.render();
 				break;
 			}
 
