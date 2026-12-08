@@ -14,7 +14,7 @@
 		const isTouchOnly = window.matchMedia("(hover: none)").matches;
 
 		if (isTouchOnly && badgeEl) {
-			badgeEl.textContent = "Toque ou role • Revele a camada oculta";
+			badgeEl.textContent = "Descubra quem trai a mesa";
 		}
 
 		const wordEls = Array.from(document.querySelectorAll("#marqueeWords .word-inner"));
@@ -485,6 +485,13 @@
 		let prevY = currY;
 		let pointerActive = false;
 		let idleHint = 1.0;
+		let lastPointerTime = -1e9;
+		let autoT = 0;
+		let autoInit = false;
+		let stageVisible = true;
+		if ("IntersectionObserver" in window) {
+			new IntersectionObserver((en) => { stageVisible = en[0].isIntersecting; }).observe(stageEl);
+		}
 
 		function drawBrushBlob(nx, ny, radiusPx, strength) {
 			const cx = nx * 256;
@@ -510,6 +517,7 @@
 				hasInteracted = true;
 			}
 			pointerActive = true;
+			lastPointerTime = performance.now();
 		}
 
 		window.addEventListener("pointermove", onPointer, { passive: true });
@@ -580,6 +588,19 @@
 
 			if (hasInteracted && idleHint > 0) {
 				idleHint = Math.max(0, idleHint - dt * 1.4);
+			}
+
+			// Cursor fantasma: sem interação por 1.6s, um traço percorre o plano sozinho
+			if (!reducedMotion && now - lastPointerTime > 1600 && stageVisible) {
+				autoT += dt;
+				const ax = 0.5 + 0.30 * Math.sin(autoT * 0.9) + 0.08 * Math.sin(autoT * 2.3);
+				const ay = 0.5 + 0.22 * Math.sin(autoT * 1.3 + 1.2);
+				if (!autoInit) { prevX = ax; prevY = ay; autoInit = true; }
+				currX = ax;
+				currY = ay;
+				pointerActive = true;
+			} else {
+				autoInit = false;
 			}
 
 			tCtx.fillStyle = "rgba(0,0,0,0.032)";

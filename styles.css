@@ -1910,6 +1910,7 @@ body[data-theme="classic"] .tactical-hud-sticky {
 	border: 1px solid var(--border-hairline);
 	background: var(--bg-void);
 	overflow: hidden;
+	container-type: inline-size;
 }
 
 .mission-map-img {
@@ -1925,21 +1926,28 @@ body[data-theme="classic"] .tactical-hud-sticky {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	gap: 0.22rem;
+	gap: 0;
 	z-index: 3;
 }
 
+.map-hex-slot .map-hex-caption {
+	position: absolute;
+	top: calc(100% + 2px);
+	left: 50%;
+	transform: translateX(-50%);
+}
+
 .hex-token-img {
-	width: clamp(34px, 7.5vw, 58px);
-	height: clamp(34px, 7.5vw, 58px);
+	width: 10.4cqw;
+	height: 10.4cqw;
 	object-fit: contain;
 	filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.75));
 }
 
 .hex-current-target,
 .hex-pending-target {
-	width: clamp(32px, 6.8vw, 50px);
-	height: clamp(32px, 6.8vw, 50px);
+	width: 8.6cqw;
+	height: 8.6cqw;
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -1954,24 +1962,24 @@ body[data-theme="classic"] .tactical-hud-sticky {
 }
 
 .hex-pending-target {
-	background: rgba(11, 13, 18, 0.78);
+	background: rgba(11, 13, 18, 0.94);
 	color: var(--text-primary);
 }
 
 .hex-team-count {
-	font-size: 0.95rem;
+	font-size: clamp(0.8rem, 3cqw, 1.25rem);
 }
 
 .hex-team-count-subtle {
-	font-size: 0.82rem;
+	font-size: clamp(0.7rem, 2.5cqw, 1.05rem);
 	color: var(--text-muted);
 }
 
 .map-hex-caption {
 	font-family: var(--font-mono);
-	font-size: 0.65rem;
+	font-size: clamp(0.55rem, 1.5cqw, 0.7rem);
 	letter-spacing: 0.05em;
-	padding: 0.14rem 0.4rem;
+	padding: 0.1rem 0.35rem;
 	background: rgba(11, 13, 18, 0.88);
 	border: 1px solid var(--border-hairline);
 	color: var(--text-primary);
@@ -3270,4 +3278,11 @@ body[data-theme="classic"] .tactical-hud-sticky {
 		opacity: 1 !important;
 		filter: none !important;
 	}
+}
+
+/* Mapa fantasia: o hexágono impresso na arte é maior; cobre o numeral original */
+.mission-map-wrapper.theme-fantasy .hex-current-target,
+.mission-map-wrapper.theme-fantasy .hex-pending-target {
+	width: 10.2cqw;
+	height: 10.2cqw;
 }
