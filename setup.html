@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="The Resistance — Configurar 1 Celular e Convocar Especialistas">
+	<meta name="theme-color" content="#0B0D12">
+	<meta name="apple-mobile-web-app-capable" content="yes">
+	<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+	<title>The Resistance — Configurar Mesa</title>
+	<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=16">
+	<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=16">
+	<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=16">
+	<link rel="manifest" href="manifest.json?v=16">
+	<link rel="stylesheet" href="styles.css?v=16">
+	<script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
+</head>
+
+<body data-page="setup" data-theme="fantasy">
+	<header class="split-header">
+		<div class="header-left">
+			<a href="index.html?v=16" class="btn-nav-back">← Menu</a>
+			<span class="brand-mark">The Resistance</span>
+			<div id="globalThemeSwitcher" class="theme-switcher-bar">
+				<div class="theme-switcher-pills" role="group" aria-label="Tema Visual">
+					<button type="button" class="theme-pill-btn active" data-set-theme="fantasy" aria-pressed="true">🐉 Fantasia RPG</button>
+					<button type="button" class="theme-pill-btn" data-set-theme="classic" aria-pressed="false">🎖️ Clássico Militar</button>
+				</div>
+			</div>
+		</div>
+
+		<div class="header-amber-dash" aria-hidden="true"></div>
+
+		<div class="header-right">
+			<button type="button" class="btn-icon-chip" id="btnLoadHistory" title="Carregar última configuração" aria-label="Carregar última configuração">📋</button>
+			<button type="button" class="btn-icon-chip btn-icon-danger" id="btnClearHistory" title="Limpar histórico" aria-label="Limpar histórico">🗑️</button>
+			<span class="mode-pill">Modo 01 // 1 Celular</span>
+		</div>
+	</header>
+
+	<p class="history-mini-status hidden" id="historyInfo" role="status"></p>
+
+	<main id="setupMain">
+		<!-- FAIXA DE ABERTURA COM MAPA E ZOOM ADAPTATIVO (DIREÇÃO 3) -->
+		<section class="setup-hero-banner" id="setupHeroBanner" aria-label="Panorama da Operação">
+			<div class="setup-map-wrap">
+				<img src="images_fantasy/mission-map.jpg" alt="Mapa das cinco missões" class="setup-map-img" id="setupHeroMapImg" width="900" height="600">
+			</div>
+			<div class="setup-vignette" aria-hidden="true"></div>
+
+			<div class="setup-hero-inner">
+				<p class="setup-kicker">Mesa de Operações // Preparação de Partida</p>
+				<h1 class="setup-hero-title">Configure o efetivo e convoque especialistas</h1>
+				<div class="setup-rule" aria-hidden="true"></div>
+				<div class="setup-tech-strip tabular-nums">
+					<div>EFETIVO // <strong>05–10 AGENTES</strong></div>
+					<div style="text-align: center;">ROTA // <strong id="setupRouteLabel">01 BOSQUE → 05 CIDADELA</strong></div>
+					<div style="text-align: right;">PROTOCOLO // <strong>PASSAR APARELHO</strong></div>
+				</div>
+			</div>
+		</section>
+
+		<!-- CARROSSEL CILÍNDRICO 3D DOS PERSONAGENS ESPECIAIS -->
+		<div class="cylinder-pin-track" id="configuradorTrack">
+			<section class="cylinder-section" id="configurador" aria-labelledby="cylSectionTitle">
+				<div class="horizon-line" aria-hidden="true"></div>
+
+				<header class="cyl-header">
+					<div>
+						<p class="cyl-step-label">Etapa 01 // Personagens Especiais (Opcional)</p>
+						<h2 class="cyl-title" id="cylSectionTitle">Role ou arraste o cilindro para convocar papéis</h2>
+					</div>
+
+					<div class="cyl-controls-hint">
+						<span>Arraste ou role</span>
+						<button type="button" class="btn-step-cyl" id="btnCylPrev" aria-label="Carta anterior">←</button>
+						<button type="button" class="btn-step-cyl" id="btnCylNext" aria-label="Próxima carta">→</button>
+					</div>
+				</header>
+
+				<div class="cyl-stage" id="cylStage" aria-label="Carrossel cilíndrico de personagens especiais">
+					<div class="cyl-ring" id="cylRing">
+						<!-- Cartas populadas dinamicamente por js/setup.js -->
+					</div>
+				</div>
+
+				<div class="cyl-caption-bar">
+					<span id="cylSelectedSummary">Nenhum especialista convocado — toque em qualquer carta para incluir</span>
+					<span class="tabular-nums" id="cylCountReadout">00 / 07 DISPONÍVEIS</span>
+				</div>
+			</section>
+		</div>
+
+		<!-- GAVETAS DE VARIANTES & CODINOMES NA ORDEM DA RODA -->
+		<div class="setup-details-shell">
+			<!-- Comandante Falso Options -->
+			<div id="comandanteFalsoOptions" class="special-options" style="display: none;">
+				<h3>Opções do Comandante Falso:</h3>
+				<div class="radio-group">
+					<label class="radio-option">
+						<input type="radio" name="comandanteFalsoType" value="doesntKnow" checked>
+						<span>Não conhece os espiões (regra oficial)</span>
+					</label>
+					<label class="radio-option">
+						<input type="radio" name="comandanteFalsoType" value="knows">
+						<span>Conhece os espiões (variante)</span>
+					</label>
+				</div>
+			</div>
+
+			<!-- Desertor Options -->
+			<div id="desertorOptions" class="special-options" style="display: none;">
+				<h3>Opções do Desertor (Par):</h3>
+				<div class="radio-group">
+					<label class="radio-option">
+						<input type="radio" name="desertorType" value="dontKnow" checked>
+						<span>Desertores NÃO se conhecem (padrão)</span>
+					</label>
+					<label class="radio-option">
+						<input type="radio" name="desertorType" value="knowEachOther">
+						<span>Desertores se conhecem desde o início</span>
+					</label>
+				</div>
+			</div>
+
+			<!-- Codinomes na ordem da roda -->
+			<section class="codinomes-panel" id="playerNamesSection">
+				<div class="compact-sec-head">
+					<h2>Etapa 02 // Codinomes dos Agentes</h2>
+					<span class="sec-hint">Preencha na ordem da roda</span>
+				</div>
+				<div id="playerNamesContainer" class="player-names-grid">
+					<!-- Inputs gerados dinamicamente -->
+				</div>
+			</section>
+		</div>
+	</main>
+
+	<!-- HUD TÁTICA FIXA INFERIOR -->
+	<div class="tactical-hud-sticky" role="region" aria-label="Resumo e início da partida">
+		<div class="tactical-hud-inner">
+			<div class="hud-players-group" style="display: flex; align-items: center; gap: 0.65rem; flex-wrap: wrap;">
+				<span class="hud-label" style="font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; color: var(--text-muted);">Mesa:</span>
+				<div class="player-selector" role="group" aria-label="Número de jogadores">
+					<button type="button" class="btn-player" data-players="5" aria-pressed="true">5</button>
+					<button type="button" class="btn-player" data-players="6" aria-pressed="false">6</button>
+					<button type="button" class="btn-player" data-players="7" aria-pressed="false">7</button>
+					<button type="button" class="btn-player" data-players="8" aria-pressed="false">8</button>
+					<button type="button" class="btn-player" data-players="9" aria-pressed="false">9</button>
+					<button type="button" class="btn-player" data-players="10" aria-pressed="false">10</button>
+				</div>
+			</div>
+
+			<div class="compact-game-info" id="gameInfo">
+				<p class="summary-inline-line"><strong>5 Agentes</strong> • <span class="sum-res">3 Resistência</span> vs <span class="sum-spy">2 Espiões</span></p>
+			</div>
+
+			<div class="hud-cta-box">
+				<button type="button" class="btn-primary btn-start" id="btnStart">
+					Distribuir Identidades →
+				</button>
+			</div>
+
+			<div id="spyOverflowWarning" class="spy-overflow-alert hidden" role="alert"></div>
+		</div>
+	</div>
+
+	<script src="js/game.js?v=16"></script>
+	<script src="js/transitions.js?v=16"></script>
+	<script src="js/setup.js?v=16"></script>
+	<script>
+		if ('caches' in window) {
+			caches.keys().then((keys) => {
+				keys.forEach((key) => {
+					if (key !== 'the-resistance-v16') caches.delete(key);
+				});
+			});
+		}
+	</script>
+</body>
+
+</html>

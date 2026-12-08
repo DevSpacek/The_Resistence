@@ -855,56 +855,73 @@ const GameManager = {
 		localStorage.removeItem("resistanceGame");
 	},
 
-	// Inject Theme Switcher Bar into the page header
+	// Inject or bind Theme Switcher Bar into the page header
 	mountThemeSwitcher() {
-		this.applySavedTheme();
-		if (document.getElementById("globalThemeSwitcher")) return;
+		const current = this.applySavedTheme();
+		let bar = document.getElementById("globalThemeSwitcher");
 
-		const header = document.querySelector("header");
-		if (!header) return;
+		if (!bar) {
+			const header = document.querySelector("header");
+			if (!header) return;
 
-		const current = this.getTheme();
-		const bar = document.createElement("div");
-		bar.id = "globalThemeSwitcher";
-		bar.className = "theme-switcher-bar";
-		bar.innerHTML = `
-			<div class="theme-switcher-pills" role="group" aria-label="Tema Visual">
-				<button type="button" class="theme-pill-btn ${current === "fantasy" ? "active" : ""}" data-set-theme="fantasy">
-					🐉 Fantasia
-				</button>
-				<button type="button" class="theme-pill-btn ${current === "classic" ? "active" : ""}" data-set-theme="classic">
-					🎖️ Clássico
-				</button>
-			</div>
-		`;
+			bar = document.createElement("div");
+			bar.id = "globalThemeSwitcher";
+			bar.className = "theme-switcher-bar";
+			bar.innerHTML = `
+				<div class="theme-switcher-pills" role="group" aria-label="Tema Visual">
+					<button type="button" class="theme-pill-btn ${current === "fantasy" ? "active" : ""}" data-set-theme="fantasy" aria-pressed="${current === "fantasy"}">
+						🐉 Fantasia RPG
+					</button>
+					<button type="button" class="theme-pill-btn ${current === "classic" ? "active" : ""}" data-set-theme="classic" aria-pressed="${current === "classic"}">
+						🎖️ Clássico Militar
+					</button>
+				</div>
+			`;
 
-		// Insert right after the subtitle or top bar
-		const subtitle = header.querySelector(".subtitle");
-		if (subtitle && subtitle.nextSibling) {
-			header.insertBefore(bar, subtitle.nextSibling);
-		} else {
-			header.appendChild(bar);
+			const subtitle = header.querySelector(".subtitle");
+			if (subtitle && subtitle.nextSibling) {
+				header.insertBefore(bar, subtitle.nextSibling);
+			} else {
+				header.appendChild(bar);
+			}
 		}
 
-		bar.querySelectorAll("[data-set-theme]").forEach((btn) => {
-			btn.addEventListener("click", () => {
-				const chosen = btn.dataset.setTheme;
-				if (chosen === this.getTheme()) return;
-
-				const applyChosenTheme = () => {
-					this.setTheme(chosen);
-					bar.querySelectorAll("[data-set-theme]").forEach((b) => {
-						b.classList.toggle("active", b.dataset.setTheme === chosen);
-					});
-				};
-
-				if (window.TransitionFX) {
-					window.TransitionFX.playThemeSwitch(chosen, applyChosenTheme);
-				} else {
-					applyChosenTheme();
-				}
+		const syncButtons = (activeTheme) => {
+			bar.querySelectorAll("[data-set-theme]").forEach((b) => {
+				const isMatch = b.dataset.setTheme === activeTheme;
+				b.classList.toggle("active", isMatch);
+				b.setAttribute("aria-pressed", isMatch ? "true" : "false");
 			});
-		});
+		};
+
+		syncButtons(current);
+
+		if (!bar.dataset.bound) {
+			bar.dataset.bound = "true";
+			bar.querySelectorAll("[data-set-theme]").forEach((btn) => {
+				btn.addEventListener("click", () => {
+					const chosen = btn.dataset.setTheme;
+					if (chosen === this.getTheme()) return;
+
+					const applyChosenTheme = () => {
+						this.setTheme(chosen);
+						syncButtons(chosen);
+					};
+
+					const isHomePage = document.body?.dataset?.page === "home";
+					if (window.TransitionFX && !isHomePage) {
+						window.TransitionFX.playThemeSwitch(chosen, applyChosenTheme);
+					} else {
+						applyChosenTheme();
+					}
+				});
+			});
+
+			window.addEventListener("resistanceThemeChanged", (e) => {
+				const theme = e?.detail?.theme || this.getTheme();
+				syncButtons(theme);
+			});
+		}
 	},
 };
 

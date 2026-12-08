@@ -2,313 +2,101 @@
 <html lang="pt-BR">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Guia do Modo Multiplayer - The Resistance">
-    <meta name="theme-color" content="#4a90e2">
-    <title>Guia Multiplayer - The Resistance</title>
-    <link rel="stylesheet" href="styles.css">
-    <style>
-        .guide-container {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-
-        .guide-section {
-            background: rgba(255, 255, 255, 0.95);
-            padding: 25px;
-            margin: 20px 0;
-            border-radius: 12px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-            color: #2c3e50;
-        }
-
-        .guide-section h2 {
-            color: #4a90e2;
-            margin-bottom: 15px;
-            font-size: 1.8rem;
-        }
-
-        .guide-section h3 {
-            color: #2c3e50;
-            margin-top: 20px;
-            margin-bottom: 10px;
-            font-size: 1.3rem;
-        }
-
-        .guide-section p {
-            line-height: 1.8;
-            margin-bottom: 12px;
-        }
-
-        .guide-section ul,
-        .guide-section ol {
-            margin: 15px 0;
-            padding-left: 30px;
-        }
-
-        .guide-section li {
-            margin: 8px 0;
-            line-height: 1.6;
-        }
-
-        .highlight-box {
-            background: rgba(74, 144, 226, 0.1);
-            border-left: 4px solid #4a90e2;
-            padding: 15px;
-            margin: 15px 0;
-            border-radius: 4px;
-        }
-
-        .warning-box {
-            background: rgba(243, 156, 18, 0.1);
-            border-left: 4px solid #f39c12;
-            padding: 15px;
-            margin: 15px 0;
-            border-radius: 4px;
-        }
-
-        .success-box {
-            background: rgba(39, 174, 96, 0.1);
-            border-left: 4px solid #27ae60;
-            padding: 15px;
-            margin: 15px 0;
-            border-radius: 4px;
-        }
-
-        .step-number {
-            display: inline-block;
-            width: 30px;
-            height: 30px;
-            background: #4a90e2;
-            color: white;
-            border-radius: 50%;
-            text-align: center;
-            line-height: 30px;
-            font-weight: bold;
-            margin-right: 10px;
-        }
-
-        .back-button {
-            display: inline-block;
-            margin: 20px 0;
-            padding: 12px 24px;
-            background: #4a90e2;
-            color: white;
-            text-decoration: none;
-            border-radius: 8px;
-            font-weight: bold;
-            transition: background 0.3s;
-        }
-
-        .back-button:hover {
-            background: #357abd;
-        }
-
-        .emoji {
-            font-size: 1.5rem;
-            margin-right: 8px;
-        }
-    </style>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Guia do Modo Multiplayer — The Resistance">
+	<meta name="theme-color" content="#0B0D12">
+	<title>Guia Multiplayer — The Resistance</title>
+	<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=16">
+	<link rel="manifest" href="manifest.json?v=16">
+	<link rel="stylesheet" href="styles.css?v=16">
 </head>
 
-<body>
-    <div class="container">
-        <div class="guide-container">
-            <header style="text-align: center; margin: 30px 0;">
-                <h1>🌐 Guia do Modo Multiplayer</h1>
-                <p style="color: #7f8c8d; font-size: 1.1rem;">The Resistance - Jogue com cada um no seu dispositivo</p>
-            </header>
+<body data-page="guide" data-theme="fantasy">
+	<div class="container">
+		<header class="split-header in-container">
+			<div class="header-left">
+				<a href="index.html?v=16" class="btn-nav-back">← Menu</a>
+				<a href="multiplayer.html?v=16" class="btn-nav-back">🌐 Multiplayer</a>
+				<div id="globalThemeSwitcher" class="theme-switcher-bar">
+					<div class="theme-switcher-pills" role="group" aria-label="Tema Visual">
+						<button type="button" class="theme-pill-btn active" data-set-theme="fantasy" aria-pressed="true">🐉 Fantasia RPG</button>
+						<button type="button" class="theme-pill-btn" data-set-theme="classic" aria-pressed="false">🎖️ Clássico Militar</button>
+					</div>
+				</div>
+			</div>
+			<div class="header-amber-dash" aria-hidden="true"></div>
+			<div class="header-right">
+				<span class="mode-pill">Manual // Multiplayer</span>
+			</div>
+		</header>
 
-            <!-- Introduction -->
-            <section class="guide-section">
-                <h2>📱 O que é o Modo Multiplayer?</h2>
-                <p>
-                    O Modo Multiplayer Local permite que cada jogador receba sua carta de personagem diretamente no
-                    seu próprio dispositivo (celular, tablet, etc.). Não é mais necessário passar um único dispositivo
-                    de mão em mão!
-                </p>
-                <div class="success-box">
-                    <strong>✅ Vantagens:</strong>
-                    <ul>
-                        <li>Cada jogador vê apenas sua própria carta</li>
-                        <li>Mais privacidade e segurança</li>
-                        <li>Mais rápido e prático</li>
-                        <li>Todos recebem as cartas simultaneamente</li>
-                    </ul>
-                </div>
-            </section>
+		<div class="page-title-block">
+			<h1>GUIA MULTIPLAYER</h1>
+			<p class="subtitle">Cada agente no próprio dispositivo</p>
+		</div>
 
-            <!-- Requirements -->
-            <section class="guide-section">
-                <h2>⚙️ Requisitos</h2>
-                <div class="highlight-box">
-                    <p><strong>Para usar o modo multiplayer, você precisa:</strong></p>
-                    <ul>
-                        <li><strong>5 a 10 jogadores</strong> - cada um com seu próprio dispositivo</li>
-                        <li><strong>Mesma rede Wi-Fi</strong> - todos conectados à mesma rede</li>
-                        <li><strong>Navegador atualizado</strong> - Chrome, Firefox ou Safari</li>
-                        <li><strong>App instalado</strong> (recomendado) - ou acesso via navegador</li>
-                    </ul>
-                </div>
-            </section>
+		<main>
+			<section class="helper-doc-card">
+				<h2>O que é o Modo Multiplayer</h2>
+				<p class="info-text">
+					O Modo Multiplayer permite que cada jogador receba sua carta de personagem e registre aprovações ou sabotagens diretamente no próprio celular.
+				</p>
+				<div class="info-box">
+					<strong>Vantagens:</strong>
+					<ul>
+						<li>Privacidade total — cada agente vê apenas a própria carta.</li>
+						<li>Distribuição simultânea para 5 a 10 jogadores.</li>
+						<li>Tabuleiro, votações secretas e baralho do Desertor sincronizados em tempo real.</li>
+					</ul>
+				</div>
+			</section>
 
-            <!-- Host Guide -->
-            <section class="guide-section">
-                <h2>🏠 Guia para o Host (Criador da Sala)</h2>
-                <p>Se você vai criar a sala, siga estes passos:</p>
+			<section class="helper-doc-card">
+				<h2>Requisitos</h2>
+				<ul>
+					<li><strong>5 a 10 jogadores</strong> — cada um com seu dispositivo.</li>
+					<li><strong>Conexão estável</strong> — mesma rede Wi-Fi ou dados móveis.</li>
+					<li><strong>Navegador atualizado</strong> — Chrome, Edge, Firefox ou Safari.</li>
+				</ul>
+			</section>
 
-                <h3><span class="step-number">1</span> Acessar o Modo Multiplayer</h3>
-                <p>Na tela inicial, clique no botão <strong>"🌐 Modo Multiplayer Local"</strong>.</p>
+			<section class="helper-doc-card">
+				<h2>Guia para o Host (Criador da Sala)</h2>
+				<ol>
+					<li>Abra o modo <strong>Multiplayer Online</strong> na tela inicial.</li>
+					<li>Digite seu nome de agente e clique em <strong>Criar Sala (Host)</strong>.</li>
+					<li>Compartilhe o <strong>código de 6 caracteres</strong>, o link direto ou o <strong>QR Code</strong>.</li>
+					<li>Aguarde de 5 a 10 agentes aparecerem na lista conectada.</li>
+					<li>Clique em <strong>Configurar &amp; Iniciar Partida</strong>, escolha os papéis especiais e distribua as cartas.</li>
+				</ol>
+			</section>
 
-                <h3><span class="step-number">2</span> Digite seu Nome</h3>
-                <p>Insira seu nome de jogador no campo indicado.</p>
+			<section class="helper-doc-card">
+				<h2>Guia para os Agentes (Entrar na Sala)</h2>
+				<ol>
+					<li>Acesse o modo <strong>Multiplayer Online</strong>.</li>
+					<li>Digite seu nome e toque em <strong>Entrar em Sala</strong> (ou escaneie o QR Code do Host).</li>
+					<li>Aguarde o Host iniciar a operação para visualizar sua identidade secreta e seus aliados.</li>
+				</ol>
+			</section>
 
-                <h3><span class="step-number">3</span> Criar a Sala</h3>
-                <p>Clique no botão <strong>"🏠 Criar Sala"</strong>. Um código único será gerado automaticamente.</p>
+			<section class="helper-doc-card">
+				<h2>Segurança, P2P e Solução de Problemas</h2>
+				<ul>
+					<li>A comunicação usa <strong>WebRTC (PeerJS)</strong> direto entre os aparelhos.</li>
+					<li><strong>Não consegue conectar?</strong> Verifique se o código está correto e se o Host manteve a aba aberta.</li>
+					<li><strong>Perdeu a conexão?</strong> Recarregue a página ou peça ao Host para abrir uma nova sala.</li>
+				</ul>
+			</section>
 
-                <h3><span class="step-number">4</span> Compartilhar o Código</h3>
-                <div class="highlight-box">
-                    <p><strong>Você pode compartilhar de duas formas:</strong></p>
-                    <ul>
-                        <li><strong>Código de texto:</strong> Mostre o código na tela para os outros jogadores
-                            digitarem</li>
-                        <li><strong>QR Code:</strong> Os outros jogadores podem escanear com a câmera do celular</li>
-                    </ul>
-                </div>
-
-                <h3><span class="step-number">5</span> Aguardar os Jogadores</h3>
-                <p>Você verá a lista de jogadores conforme eles se conectarem. Mínimo de 5, máximo de 10 jogadores.</p>
-
-                <h3><span class="step-number">6</span> Configurar o Jogo</h3>
-                <p>Quando todos estiverem prontos, clique em <strong>"Iniciar Jogo"</strong> e selecione os
-                    personagens especiais que deseja incluir na partida.</p>
-
-                <h3><span class="step-number">7</span> Receber sua Carta</h3>
-                <p>Após confirmar, você e todos os outros jogadores receberão suas cartas automaticamente!</p>
-
-                <div class="warning-box">
-                    <p><strong>⚠️ Importante:</strong> Como host, você é responsável por configurar o jogo.
-                        Certifique-se
-                        de que todos os jogadores estejam conectados antes de iniciar!</p>
-                </div>
-            </section>
-
-            <!-- Player Guide -->
-            <section class="guide-section">
-                <h2>🚪 Guia para Outros Jogadores</h2>
-                <p>Se você vai entrar em uma sala existente, siga estes passos:</p>
-
-                <h3><span class="step-number">1</span> Acessar o Modo Multiplayer</h3>
-                <p>Na tela inicial, clique no botão <strong>"🌐 Modo Multiplayer Local"</strong>.</p>
-
-                <h3><span class="step-number">2</span> Digite seu Nome</h3>
-                <p>Insira seu nome de jogador no campo indicado.</p>
-
-                <h3><span class="step-number">3</span> Entrar na Sala</h3>
-                <p>Clique no botão <strong>"🚪 Entrar na Sala"</strong>.</p>
-
-                <h3><span class="step-number">4</span> Inserir o Código</h3>
-                <div class="highlight-box">
-                    <p><strong>Você pode entrar de duas formas:</strong></p>
-                    <ul>
-                        <li><strong>Digitando o código:</strong> Digite o código fornecido pelo host</li>
-                        <li><strong>QR Code:</strong> Se o host mostrar o QR Code, você pode escanear (se seu
-                            dispositivo suportar)</li>
-                    </ul>
-                </div>
-
-                <h3><span class="step-number">5</span> Aguardar o Início</h3>
-                <p>Você verá a sala de espera com a lista de todos os jogadores conectados. Aguarde o host iniciar o
-                    jogo.</p>
-
-                <h3><span class="step-number">6</span> Receber sua Carta</h3>
-                <p>Quando o jogo iniciar, sua carta aparecerá automaticamente na tela. <strong>Apenas você verá sua
-                        carta!</strong></p>
-
-                <div class="success-box">
-                    <p><strong>✅ Pronto!</strong> Você está conectado e pronto para jogar!</p>
-                </div>
-            </section>
-
-            <!-- Tips -->
-            <section class="guide-section">
-                <h2>💡 Dicas Importantes</h2>
-                <ul>
-                    <li><strong>Mantenha o dispositivo desbloqueado</strong> durante todo o processo de conexão</li>
-                    <li><strong>Anote ou tire foto da sua carta</strong> caso precise consultar depois</li>
-                    <li><strong>Não feche o navegador</strong> até o jogo terminar</li>
-                    <li><strong>Se perder a conexão,</strong> peça ao host para criar uma nova sala</li>
-                    <li><strong>Ative o modo avião</strong> após conectar para economizar bateria (mas mantenha o
-                        Wi-Fi ligado)</li>
-                </ul>
-            </section>
-
-            <!-- Troubleshooting -->
-            <section class="guide-section">
-                <h2>🔧 Problemas Comuns</h2>
-
-                <h3>❌ "Não consigo me conectar"</h3>
-                <ul>
-                    <li>Verifique se todos estão na <strong>mesma rede Wi-Fi</strong></li>
-                    <li>Certifique-se de que o código foi digitado corretamente</li>
-                    <li>Tente criar uma nova sala</li>
-                    <li>Recarregue a página e tente novamente</li>
-                </ul>
-
-                <h3>❌ "A sala está cheia"</h3>
-                <p>O máximo é 10 jogadores por sala. Se necessário, o host pode criar uma nova sala ou jogar em duas
-                    partidas separadas.</p>
-
-                <h3>❌ "Perdi a conexão"</h3>
-                <ul>
-                    <li>Verifique sua conexão Wi-Fi</li>
-                    <li>Peça ao host para criar uma nova sala</li>
-                    <li>Se você é o host, todos precisarão reconectar</li>
-                </ul>
-
-                <h3>❌ "O botão Iniciar está desabilitado"</h3>
-                <p>São necessários no mínimo 5 jogadores para iniciar. Aguarde mais jogadores entrarem.</p>
-
-                <div class="warning-box">
-                    <p><strong>⚠️ Se nada funcionar:</strong></p>
-                    <ol>
-                        <li>Recarregue a página no navegador</li>
-                        <li>Verifique se o JavaScript está habilitado</li>
-                        <li>Tente usar outro navegador (recomendamos Chrome ou Firefox)</li>
-                        <li>Certifique-se de que o firewall não está bloqueando conexões</li>
-                    </ol>
-                </div>
-            </section>
-
-            <!-- Technology -->
-            <section class="guide-section">
-                <h2>🔐 Segurança e Privacidade</h2>
-                <div class="success-box">
-                    <p><strong>Seu jogo é seguro!</strong></p>
-                    <ul>
-                        <li>Usa tecnologia <strong>WebRTC</strong> com conexão direta entre dispositivos (P2P)</li>
-                        <li><strong>Nenhum servidor intermediário</strong> armazena suas informações</li>
-                        <li>Conexão <strong>criptografada</strong> automaticamente</li>
-                        <li><strong>Funciona offline</strong> após a conexão inicial</li>
-                        <li>Nenhuma informação pessoal é coletada ou armazenada</li>
-                    </ul>
-                </div>
-            </section>
-
-            <!-- Back Button -->
-            <div style="text-align: center; margin: 40px 0;">
-                <a href="multiplayer.html" class="back-button">
-                    ← Voltar ao Modo Multiplayer
-                </a>
-                <br><br>
-                <a href="index.html" class="back-button" style="background: #95a5a6;">
-                    🏠 Voltar ao Menu Principal
-                </a>
-            </div>
-        </div>
-    </div>
+			<div class="btn-group">
+				<a href="multiplayer.html?v=16" class="btn-primary">Abrir Modo Multiplayer →</a>
+				<a href="index.html?v=16" class="btn-secondary">← Voltar ao Menu</a>
+			</div>
+		</main>
+	</div>
+	<script src="js/game.js?v=16"></script>
 </body>
 
 </html>

@@ -2,291 +2,219 @@
 <html lang="pt-BR">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="description" content="Aplicativo para gerenciar partidas do jogo The Resistance">
-    <meta name="theme-color" content="#4a90e2">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="The Resistance">
-    <title>The Resistance - Configuração</title>
-    <link rel="manifest" href="manifest.json">
-    <link rel="stylesheet" href="styles.css">
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="The Resistance — Identidades Secretas, Votação & Tabuleiro Tático">
+	<meta name="theme-color" content="#0B0D12">
+	<meta name="apple-mobile-web-app-capable" content="yes">
+	<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+	<meta name="apple-mobile-web-app-title" content="The Resistance">
+	<title>The Resistance — Quartel General</title>
+	<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=16">
+	<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=16">
+	<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=16">
+	<link rel="manifest" href="manifest.json?v=16">
+	<link rel="stylesheet" href="styles.css?v=16">
+	<script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
 </head>
 
-<body>
-    <div class="container">
-        <header>
-            <h1>🎭 The Resistance</h1>
-            <p class="subtitle">Configure sua partida</p>
-            <button class="btn-install" id="btnInstall" style="display: none;">
-                📱 Instalar App
-            </button>
+<body data-page="home" data-theme="fantasy">
+	<header class="site-header">
+		<a href="#top" class="brand-stack" aria-label="The Resistance — Início">
+			<span class="brand-top">The</span>
+			<span class="brand-main">Resistance</span>
+		</a>
 
-            <!-- Multiplayer Mode Button -->
-            <div style="margin-top: 15px;">
-                <a href="multiplayer.html" class="btn-primary"
-                    style="display: inline-block; text-decoration: none; padding: 12px 24px; border-radius: 8px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; font-weight: bold;">
-                    🌐 Modo Multiplayer Local
-                </a>
-            </div>
+		<div class="header-actions">
+			<div id="globalThemeSwitcher" class="theme-switcher-bar">
+				<div class="theme-switcher-pills" role="group" aria-label="Tema Visual">
+					<button type="button" class="theme-pill-btn active" data-set-theme="fantasy" aria-pressed="true">🐉 Fantasia RPG</button>
+					<button type="button" class="theme-pill-btn" data-set-theme="classic" aria-pressed="false">🎖️ Clássico Militar</button>
+				</div>
+			</div>
 
-            <div style="margin-top: 10px;">
-                <a href="como-instalar.html" class="btn-help"
-                    style="display: inline-block; color: #4a90e2; text-decoration: none; font-size: 0.9rem; margin-right: 15px;">
-                    ❓ Como instalar no celular
-                </a>
-                <a href="diagnostico-pwa.html" class="btn-help"
-                    style="display: inline-block; color: #27ae60; text-decoration: none; font-size: 0.9rem; margin-right: 15px;">
-                    🔍 Diagnóstico PWA
-                </a>
-                <a href="atualizar-app.html" class="btn-help"
-                    style="display: inline-block; color: #e74c3c; text-decoration: none; font-size: 0.9rem;">
-                    🔄 Atualizar App
-                </a>
-            </div>
-        </header>
+			<button class="btn-install" id="btnInstall" style="display: none;">
+				📱 Instalar App
+			</button>
 
-        <main class="setup-screen">
-            <!-- History Buttons -->
-            <section class="config-section history-section">
-                <div class="history-buttons">
-                    <button type="button" class="btn-secondary" id="btnLoadHistory">
-                        📋 Carregar Última Configuração
-                    </button>
-                    <button type="button" class="btn-secondary btn-danger" id="btnClearHistory">
-                        🗑️ Limpar Histórico
-                    </button>
-                </div>
-                <p class="info-text" id="historyInfo" style="display: none;"></p>
-            </section>
+			<a href="#manifesto" class="btn-cta-solid" id="ctaChooseOp">Escolher Operação</a>
+		</div>
+	</header>
 
-            <!-- Step 1: Player Count -->
-            <section class="config-section">
-                <h2>Número de Jogadores</h2>
-                <div class="player-selector">
-                    <button type="button" class="btn-player" data-players="5">5</button>
-                    <button type="button" class="btn-player" data-players="6">6</button>
-                    <button type="button" class="btn-player" data-players="7">7</button>
-                    <button type="button" class="btn-player" data-players="8">8</button>
-                    <button type="button" class="btn-player" data-players="9">9</button>
-                    <button type="button" class="btn-player" data-players="10">10</button>
-                </div>
-            </section>
+	<main id="top">
+		<!-- HERO STICKY 200VH: LIQUID CURSOR REVEAL (DIREÇÃO 2) -->
+		<section class="sticky-track" id="stickyTrack" aria-label="Abertura interativa Dupla Lealdade">
+			<div class="hero-sticky">
+				<div class="webgl-stage" id="webglStage">
+					<canvas id="liquidCanvas" aria-hidden="true"></canvas>
+					<div class="stage-fallback" aria-hidden="true"></div>
+				</div>
+				<div class="hero-scrim" aria-hidden="true"></div>
 
-            <!-- Step 2: Player Names -->
-            <section class="config-section" id="playerNamesSection" style="display: none;">
-                <h2>Nome dos Jogadores</h2>
-                <p class="info-text">Digite o nome de cada participante:</p>
-                <div id="playerNamesContainer" class="player-names-grid">
-                    <!-- Dynamic inputs will be added here -->
-                </div>
-            </section>
+				<div class="hero-layout">
+					<div class="hero-top-meta">
+						<span class="eyebrow-tag">Protocolo de Infiltração • Dupla Lealdade</span>
+						<div class="faction-legend" id="heroLayerLegend">
+							<span class="legend-dot"><i style="background: var(--accent-brand);"></i> Frente: Salão Fantasia</span>
+							<span class="legend-dot"><i style="background: var(--accent-spy-bright);"></i> Cursor: Brasão &amp; Emblemas</span>
+						</div>
+					</div>
 
-            <!-- Step 3: Special Characters -->
-            <section class="config-section">
-                <h2>Personagens Especiais</h2>
-                <p class="info-text">Selecione os personagens que deseja incluir na partida:</p>
+					<div class="hero-mid">
+						<h1 class="hero-title">
+							DUPLA
+							<span class="italic-serif">Lealdade.</span>
+						</h1>
+						<p class="hero-lead">
+							Deslize o cursor sobre o plano para dissolver a superfície e revelar o que se esconde sob a mesa — troque o tema acima para alternar os universos.
+						</p>
+					</div>
 
-                <div class="characters-grid">
-                    <label class="character-option resistance">
-                        <input type="checkbox" id="comandante" value="comandante">
-                        <div class="character-card">
-                            <h3>👑 Comandante</h3>
-                            <span class="faction">Resistência</span>
-                            <p>Conhece todos os espiões (incluindo Espião Cego)</p>
-                        </div>
-                    </label>
+					<div class="hero-bottom-row">
+						<div class="tactical-notched-badge">
+							<span class="badge-kicker" id="badgeInstruction">Passe o cursor • Revele o infiltrado</span>
+							<span class="badge-meta tabular-nums">05 RODADAS • 5–10 AGENTES</span>
+						</div>
 
-                    <label class="character-option resistance">
-                        <input type="checkbox" id="guardacostas" value="guardacostas">
-                        <div class="character-card">
-                            <h3>🛡️ Guarda-Costas</h3>
-                            <span class="faction">Resistência</span>
-                            <p>Conhece o Comandante e protege ele</p>
-                        </div>
-                    </label>
+						<div class="scroll-reveal-marquee" aria-label="Chamada de abertura">
+							<div class="marquee-words" id="marqueeWords">
+								<span class="word-clip"><span class="word-inner">TODA</span></span>
+								<span class="word-clip"><span class="word-inner">MESA</span></span>
+								<span class="word-clip"><span class="word-inner">ESCONDE</span></span>
+								<span class="word-clip word-accent"><span class="word-inner">UM TRAIDOR</span></span>
+							</div>
+							<p class="scroll-cue">Role para escolher o modo de operação ↓</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
 
-                    <label class="character-option spy">
-                        <input type="checkbox" id="assassino" value="assassino">
-                        <div class="character-card">
-                            <h3>🗡️ Assassino</h3>
-                            <span class="faction">Espião</span>
-                            <p>Deve eliminar o Comandante para vencer</p>
-                        </div>
-                    </label>
+		<!-- TRANSIÇÃO EDITORIAL: ESCOLHA DO MODO DE JOGO -->
+		<section class="manifesto-transition" id="manifesto" aria-labelledby="manifestoTitle">
+			<svg class="topo-bg" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+				<path d="M-80 140C180 60 360 260 640 190C920 120 1120 40 1520 170" stroke="var(--accent-brand)" stroke-width="1"/>
+				<path d="M-80 220C210 140 390 340 690 260C990 180 1180 120 1520 250" stroke="currentColor" stroke-width="0.9"/>
+				<path d="M-80 310C250 230 430 430 740 340C1050 250 1220 210 1520 330" stroke="currentColor" stroke-width="0.8"/>
+				<path d="M-80 410C280 340 480 510 790 420C1100 330 1270 300 1520 420" stroke="var(--accent-spy)" stroke-width="1"/>
+				<path d="M-80 520C300 460 520 600 840 510C1160 420 1310 400 1520 510" stroke="currentColor" stroke-width="0.8"/>
+				<path d="M-80 640C320 580 560 700 890 610C1200 530 1350 510 1520 620" stroke="var(--accent-brand)" stroke-width="0.9"/>
+			</svg>
 
-                    <label class="character-option spy">
-                        <input type="checkbox" id="espiaocego" value="espiaocego">
-                        <div class="character-card">
-                            <h3>👁️ Espião Cego</h3>
-                            <span class="faction">Espião</span>
-                            <p>Não conhece/é conhecido por outros espiões, mas Comandante o conhece</p>
-                        </div>
-                    </label>
+			<div class="manifesto-inner">
+				<p class="manifesto-eyebrow">01 // Central de Operações</p>
 
-                    <label class="character-option spy">
-                        <input type="checkbox" id="agenteinvisivel" value="agenteinvisivel">
-                        <div class="character-card">
-                            <h3>👻 Agente Invisível</h3>
-                            <span class="faction">Espião</span>
-                            <p>Invisível ao Comandante, mas conhece os espiões</p>
-                        </div>
-                    </label>
+				<h2 class="manifesto-headline" id="manifestoTitle">
+					<span class="highlight-line is-gold">
+						<span class="highlight-bar" aria-hidden="true"></span>
+						<span class="highlight-text">TRÊS MODOS</span>
+					</span>
+					<br>
+					<span class="highlight-line is-crimson">
+						<span class="highlight-bar" aria-hidden="true"></span>
+						<span class="highlight-text">DE CONDUZIR</span>
+					</span>
+					<br>
+					<span class="highlight-line is-crimson">
+						<span class="highlight-bar" aria-hidden="true"></span>
+						<span class="highlight-text">A INFILTRAÇÃO.</span>
+					</span>
+				</h2>
 
-                    <label class="character-option spy">
-                        <input type="checkbox" id="comandantefalso" value="comandantefalso">
-                        <div class="character-card">
-                            <h3>👹 Comandante Falso</h3>
-                            <span class="faction">Espião</span>
-                            <p>Se revela ao Guarda-Costas como Comandante</p>
-                        </div>
-                    </label>
+				<nav class="modes-editorial-list" aria-label="Modos de jogo">
+					<a href="setup.html?v=16" class="mode-row">
+						<span class="mode-index">01</span>
+						<span class="mode-name">1 Celular na Roda</span>
+						<span class="mode-desc">Configuração da mesa com carrossel de cartas, sorteio sigiloso e tabuleiro completo no mesmo aparelho.</span>
+						<span class="mode-tag">Configurar Mesa →</span>
+					</a>
 
-                    <label class="character-option neutral">
-                        <input type="checkbox" id="desertor" value="desertor">
-                        <div class="character-card">
-                            <h3>🔄 Desertor (Par)</h3>
-                            <span class="faction">Ambas facções</span>
-                            <p>1 Resistência + 1 Espião que podem trocar de lado</p>
-                        </div>
-                    </label>
-                </div>
+					<a href="multiplayer.html?v=16" class="mode-row">
+						<span class="mode-index">02</span>
+						<span class="mode-name">Multiplayer Online</span>
+						<span class="mode-desc">Cada jogador vê sua carta secreta e vota em tempo real no próprio celular via código de sala ou QR Code.</span>
+						<span class="mode-tag">Abrir Sala →</span>
+					</a>
 
-                <!-- Comandante Falso Options -->
-                <div id="comandanteFalsoOptions" class="special-options" style="display: none;">
-                    <h3>Opções do Comandante Falso:</h3>
-                    <div class="radio-group">
-                        <label class="radio-option">
-                            <input type="radio" name="comandanteFalsoType" value="doesntKnow" checked>
-                            <span>Não conhece os espiões (regra oficial)</span>
-                        </label>
-                        <label class="radio-option">
-                            <input type="radio" name="comandanteFalsoType" value="knows">
-                            <span>Conhece os espiões (variante)</span>
-                        </label>
-                    </div>
-                </div>
+					<a href="master.html?v=16" class="mode-row">
+						<span class="mode-index">03</span>
+						<span class="mode-name">Mestre &amp; Tabuleiro Tático</span>
+						<span class="mode-desc">Apenas tabuleiro de missões, contador de rejeições, baralho digital do Desertor e roteiro do narrador.</span>
+						<span class="mode-tag">Modo Narrador →</span>
+					</a>
+				</nav>
 
-                <!-- Desertor Options -->
-                <div id="desertorOptions" class="special-options" style="display: none;">
-                    <h3>Opções do Desertor:</h3>
-                    <div class="radio-group">
-                        <label class="radio-option">
-                            <input type="radio" name="desertorType" value="dontKnow" checked>
-                            <span>Desertores NÃO se conhecem (padrão)</span>
-                        </label>
-                        <label class="radio-option">
-                            <input type="radio" name="desertorType" value="knowEachOther">
-                            <span>Desertores se conhecem (para muitos jogadores)</span>
-                        </label>
-                    </div>
-                    <p class="info-text">⚠️ Baralho de Troca de Lealdade deve ser usado fisicamente (não implementado no
-                        app)</p>
-                </div>
-            </section>
+				<footer class="utility-footer">
+					<span>The Resistance • PWA Tático Multi-Tema</span>
+					<div class="utility-links">
+						<a href="como-instalar.html" class="btn-help">Instalar no Celular</a>
+						<a href="guia-multiplayer.html" class="btn-help">Guia Multiplayer</a>
+						<a href="diagnostico-pwa.html" class="btn-help">Diagnóstico PWA</a>
+						<a href="atualizar-app.html" class="btn-help">Atualizar App</a>
+					</div>
+				</footer>
+			</div>
+		</section>
+	</main>
 
-            <div class="game-info" id="gameInfo">
-                <p>Selecione o número de jogadores para continuar</p>
-            </div>
+	<script src="js/game.js?v=16"></script>
+	<script src="js/liquid-hero.js?v=16"></script>
+	<script>
+		if ('caches' in window) {
+			caches.keys().then((keys) => {
+				keys.forEach((key) => {
+					if (key !== 'the-resistance-v16') caches.delete(key);
+				});
+			});
+		}
 
-            <button class="btn-primary btn-start" id="btnStart" disabled>
-                Iniciar Jogo
-            </button>
-        </main>
-    </div>
+		let deferredPrompt;
+		const installButton = document.getElementById('btnInstall');
 
-    <script src="js/game.js"></script>
-    <script src="js/setup.js"></script>
-    <script>
-        // PWA Installation
-        let deferredPrompt;
-        const installButton = document.getElementById('btnInstall');
+		function isAppInstalled() {
+			return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+		}
 
-        // Check if already installed
-        function isAppInstalled() {
-            // Check if running in standalone mode (already installed)
-            if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true) {
-                return true;
-            }
-            return false;
-        }
+		window.addEventListener('load', () => {
+			if (isAppInstalled() && installButton) {
+				installButton.style.display = 'none';
+			}
+		});
 
-        // Show button on load if PWA is supported but not installed
-        window.addEventListener('load', () => {
-            // If already installed, hide button
-            if (isAppInstalled()) {
-                console.log('App já está instalado');
-                installButton.style.display = 'none';
-                return;
-            }
+		window.addEventListener('beforeinstallprompt', (e) => {
+			e.preventDefault();
+			deferredPrompt = e;
+			if (installButton) installButton.style.display = 'inline-flex';
+		});
 
-            // For debugging - show install status
-            console.log('PWA Status:', {
-                isStandalone: window.matchMedia('(display-mode: standalone)').matches,
-                hasServiceWorker: 'serviceWorker' in navigator,
-                protocol: window.location.protocol,
-                isLocalhost: window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
-            });
+		if (installButton) {
+			installButton.addEventListener('click', async () => {
+				if (!deferredPrompt) {
+					const a = document.createElement('a');
+					a.href = 'como-instalar.html';
+					document.body.appendChild(a);
+					a.click();
+					return;
+				}
+				deferredPrompt.prompt();
+				const { outcome } = await deferredPrompt.userChoice;
+				deferredPrompt = null;
+				if (outcome === 'accepted') {
+					installButton.style.display = 'none';
+				}
+			});
+		}
 
-            // Show button if HTTPS or localhost (where PWA works)
-            if (window.location.protocol === 'https:' ||
-                window.location.hostname === 'localhost' ||
-                window.location.hostname === '127.0.0.1') {
+		window.addEventListener('appinstalled', () => {
+			if (installButton) installButton.style.display = 'none';
+		});
 
-                // Check if on mobile
-                const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-
-                if (isMobile) {
-                    // On mobile, wait for beforeinstallprompt or show manual instructions
-                    console.log('Mobile detectado - aguardando beforeinstallprompt');
-                }
-            }
-        });
-
-        window.addEventListener('beforeinstallprompt', (e) => {
-            console.log('beforeinstallprompt disparado!');
-            e.preventDefault();
-            deferredPrompt = e;
-            installButton.style.display = 'inline-block';
-        });
-
-        installButton.addEventListener('click', async () => {
-            if (!deferredPrompt) {
-                console.log('Sem deferredPrompt - mostrando instruções manuais');
-                // Redirect to instructions page
-                window.location.href = 'como-instalar.html';
-                return;
-            }
-
-            deferredPrompt.prompt();
-            const { outcome } = await deferredPrompt.userChoice;
-            console.log(`Escolha do usuário: ${outcome}`);
-            deferredPrompt = null;
-
-            if (outcome === 'accepted') {
-                installButton.style.display = 'none';
-            }
-        });
-
-        window.addEventListener('appinstalled', () => {
-            console.log('PWA instalado com sucesso!');
-            installButton.style.display = 'none';
-        });
-
-        // Register Service Worker
-        if ('serviceWorker' in navigator) {
-            navigator.serviceWorker.register('./service-worker.js')
-                .then(reg => {
-                    console.log('Service Worker registrado com sucesso:', reg.scope);
-                })
-                .catch(err => {
-                    console.error('Erro ao registrar Service Worker:', err);
-                });
-        } else {
-            console.log('Service Worker não suportado neste navegador');
-        }
-    </script>
+		if ('serviceWorker' in navigator) {
+			navigator.serviceWorker.register('./service-worker.js?v=16').then((reg) => {
+				reg.update();
+			}).catch((err) => console.error(err));
+		}
+	</script>
 </body>
 
 </html>

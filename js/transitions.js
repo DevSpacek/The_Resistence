@@ -424,6 +424,11 @@
 			html = "",
 			stepTimings = [],
 		}) {
+			if (prefersReducedMotion()) {
+				if (onComplete) onComplete();
+				return;
+			}
+
 			this._clearTimers();
 			this._isShowing = true;
 
@@ -468,15 +473,12 @@
 
 	window.TransitionFX = TransitionFX;
 
-	// Automatically run the cinematic "Agentic Build" boot intro once per session on main pages
+	// Run subtle operational boot intro only on secondary operational entry pages (keeps Home/Setup strictly 1 effect per page)
 	document.addEventListener("DOMContentLoaded", () => {
+		const page = document.body?.dataset?.page || "";
+		if (page === "home" || page === "setup") return;
 		const path = window.location.pathname || "";
-		const isMainEntry =
-			path.endsWith("/") ||
-			path.endsWith("index.html") ||
-			path.endsWith("multiplayer.html") ||
-			path.endsWith("master.html");
-		if (isMainEntry) {
+		if (path.endsWith("multiplayer.html") || path.endsWith("master.html")) {
 			TransitionFX.playAppBoot(false);
 		}
 	});

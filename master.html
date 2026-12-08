@@ -3,59 +3,69 @@
 
 <head>
 	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-	<meta name="description" content="Modo Mestre e Narrador - Tabuleiro Tático The Resistance">
-	<meta name="theme-color" content="#1e3a4c">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Modo Mestre e Narrador — Tabuleiro Tático The Resistance">
+	<meta name="theme-color" content="#0B0D12">
 	<meta name="apple-mobile-web-app-capable" content="yes">
 	<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-	<title>The Resistance - Modo Mestre / Narrador</title>
-	<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=15">
-	<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=15">
-	<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=15">
-	<link rel="manifest" href="manifest.json?v=15">
-	<link rel="stylesheet" href="styles.css?v=14">
+	<title>The Resistance — Modo Mestre / Narrador</title>
+	<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=16">
+	<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=16">
+	<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=16">
+	<link rel="manifest" href="manifest.json?v=16">
+	<link rel="stylesheet" href="styles.css?v=16">
 </head>
 
-<body>
+<body data-page="master" data-theme="fantasy">
 	<div class="container">
-		<header class="compact-header slim-page-header">
-			<div class="header-top-bar">
-				<a href="index.html?v=14" class="btn-nav-back">← Menu</a>
-				<span class="mode-pill master-pill">🎙️ Modo Mestre</span>
+		<header class="split-header in-container">
+			<div class="header-left">
+				<a href="index.html?v=16" class="btn-nav-back">← Menu</a>
+				<div id="globalThemeSwitcher" class="theme-switcher-bar">
+					<div class="theme-switcher-pills" role="group" aria-label="Tema Visual">
+						<button type="button" class="theme-pill-btn active" data-set-theme="fantasy" aria-pressed="true">🐉 Fantasia RPG</button>
+						<button type="button" class="theme-pill-btn" data-set-theme="classic" aria-pressed="false">🎖️ Clássico Militar</button>
+					</div>
+				</div>
 			</div>
-			<h1>THE RESISTANCE</h1>
+			<div class="header-amber-dash" aria-hidden="true"></div>
+			<div class="header-right">
+				<span class="mode-pill">Modo 03 // Narrador</span>
+			</div>
 		</header>
 
-		<main class="setup-screen master-main-screen">
-			<!-- Compact 1-Row Player Count Toolbar -->
+		<div class="page-title-block">
+			<h1>THE RESISTANCE</h1>
+			<p class="subtitle">Tabuleiro de Operações &amp; Narrador</p>
+		</div>
+
+		<main class="master-main-screen">
 			<section class="master-compact-bar">
 				<div class="master-bar-left">
 					<span class="master-bar-label">Mesa (<strong id="masterCountDisplay">5</strong>):</span>
-					<div class="player-selector compact-selector master-pills-row">
-						<button type="button" class="btn-player selected" data-master-players="5">5</button>
-						<button type="button" class="btn-player" data-master-players="6">6</button>
-						<button type="button" class="btn-player" data-master-players="7">7</button>
-						<button type="button" class="btn-player" data-master-players="8">8</button>
-						<button type="button" class="btn-player" data-master-players="9">9</button>
-						<button type="button" class="btn-player" data-master-players="10">10</button>
+					<div class="player-selector" role="group" aria-label="Quantidade de agentes">
+						<button type="button" class="btn-player selected" data-master-players="5" aria-pressed="true">5</button>
+						<button type="button" class="btn-player" data-master-players="6" aria-pressed="false">6</button>
+						<button type="button" class="btn-player" data-master-players="7" aria-pressed="false">7</button>
+						<button type="button" class="btn-player" data-master-players="8" aria-pressed="false">8</button>
+						<button type="button" class="btn-player" data-master-players="9" aria-pressed="false">9</button>
+						<button type="button" class="btn-player" data-master-players="10" aria-pressed="false">10</button>
 					</div>
 				</div>
-				<button type="button" class="btn-icon-chip btn-icon-danger" id="btnMasterTopReset" title="Reiniciar Tabuleiro">
+				<button type="button" class="btn-icon-chip btn-icon-danger" id="btnMasterTopReset" title="Reiniciar Tabuleiro" aria-label="Reiniciar Tabuleiro">
 					🔄
 				</button>
 			</section>
 
-			<!-- Interactive Tactical Mission Board -->
 			<div id="masterBoardMount"></div>
 
-			<!-- Collapsible Narrator Script Helper -->
-			<details class="config-section narrator-script-box compact-accordion">
+			<details class="compact-accordion">
 				<summary class="accordion-summary">
 					<span>🎙️ Guia Rápido do Narrador (Fase da Noite)</span>
-					<span class="accordion-chevron">▾</span>
+					<span aria-hidden="true">▾</span>
 				</summary>
 				<div class="accordion-body">
-					<p class="info-text">Roteiro caso esteja narrando com cartas físicas:</p>
+					<p class="info-text" style="margin-top: 0.75rem;">Roteiro caso esteja narrando com cartas físicas:</p>
 					<ol class="narrator-steps-list">
 						<li><strong>"Todos fechem os olhos e estendam o punho na mesa."</strong></li>
 						<li><strong>"Espiões (exceto Espião Cego), abram os olhos e reconheçam seus aliados."</strong></li>
@@ -70,15 +80,14 @@
 		</main>
 	</div>
 
-	<script src="js/game.js?v=14"></script>
-	<script src="js/transitions.js?v=14"></script>
-	<script src="js/board.js?v=14"></script>
+	<script src="js/game.js?v=16"></script>
+	<script src="js/transitions.js?v=16"></script>
+	<script src="js/board.js?v=16"></script>
 	<script>
-		// Auto-purge stale Service Worker caches so new styles always apply
 		if ("caches" in window) {
 			caches.keys().then((keys) => {
 				keys.forEach((key) => {
-					if (key !== "the-resistance-v14") {
+					if (key !== "the-resistance-v16") {
 						caches.delete(key);
 					}
 				});
@@ -123,20 +132,21 @@
 				boardController.showBanner("🔄 Tabuleiro reiniciado para a 1ª Missão!", "info");
 			}
 
-			// Top Reset Button
 			if (btnMasterTopReset) {
 				btnMasterTopReset.addEventListener("click", () => {
 					resetMasterBoard(currentPlayers);
 				});
 			}
 
-			// Handle player count switches
 			const countButtons = document.querySelectorAll("[data-master-players]");
 			countButtons.forEach((btn) => {
 				btn.addEventListener("click", () => {
 					const newCount = parseInt(btn.dataset.masterPlayers, 10);
-					countButtons.forEach((b) => b.classList.remove("selected"));
-					btn.classList.add("selected");
+					countButtons.forEach((b) => {
+						const active = b === btn;
+						b.classList.toggle("selected", active);
+						b.setAttribute("aria-pressed", active ? "true" : "false");
+					});
 					resetMasterBoard(newCount);
 				});
 			});

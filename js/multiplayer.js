@@ -940,8 +940,8 @@ document.addEventListener("DOMContentLoaded", () => {
 				text: joinURL,
 				width: 180,
 				height: 180,
-				colorDark: "#0b141a",
-				colorLight: "#f4efe6",
+				colorDark: "#11100E",
+				colorLight: "#EDE7DC",
 				correctLevel: QRCode.CorrectLevel.M,
 			});
 
@@ -1436,6 +1436,9 @@ document.addEventListener("DOMContentLoaded", () => {
 		const playerCount = multiplayerManager.getPlayerCount();
 		const spyCount = GameManager.getSpyCount(playerCount);
 		const resCount = playerCount - spyCount;
+		const isClassic = GameManager.getTheme() === "classic";
+
+		const img = (f, c) => (isClassic ? `images_back/${c}` : `images_fantasy/${f}`);
 
 		modal.innerHTML = `
 			<div class="tactical-modal-card">
@@ -1444,8 +1447,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
 				<div class="characters-grid" style="margin: 15px 0;">
 					<label class="character-option resistance">
-						<input type="checkbox" value="comandante" checked>
+						<input type="checkbox" class="sr-only" value="comandante" checked>
 						<div class="character-card">
+							<img src="${img("comandante.jpg", "ally-1-en.jpg")}" alt="" class="character-card-thumb">
 							<h3>👑 Comandante</h3>
 							<span class="faction">Resistência</span>
 							<p>Conhece todos os espiões (exceto Agente Invisível)</p>
@@ -1453,8 +1457,9 @@ document.addEventListener("DOMContentLoaded", () => {
 					</label>
 
 					<label class="character-option resistance">
-						<input type="checkbox" value="guardacostas">
+						<input type="checkbox" class="sr-only" value="guardacostas">
 						<div class="character-card">
+							<img src="${img("guardacostas.jpg", "ally-2-en.jpg")}" alt="" class="character-card-thumb">
 							<h3>🛡️ Guarda-Costas</h3>
 							<span class="faction">Resistência</span>
 							<p>Conhece quem é o Comandante (e Comandante Falso)</p>
@@ -1462,8 +1467,9 @@ document.addEventListener("DOMContentLoaded", () => {
 					</label>
 
 					<label class="character-option spy">
-						<input type="checkbox" value="assassino" checked>
+						<input type="checkbox" class="sr-only" value="assassino" checked>
 						<div class="character-card">
+							<img src="${img("assassino.jpg", "axis-1-en.jpg")}" alt="" class="character-card-thumb">
 							<h3>🗡️ Assassino</h3>
 							<span class="faction">Espião</span>
 							<p>Pode eliminar o Comandante caso a Resistência vença 3 missões</p>
@@ -1471,8 +1477,9 @@ document.addEventListener("DOMContentLoaded", () => {
 					</label>
 
 					<label class="character-option spy">
-						<input type="checkbox" value="espiaocego">
+						<input type="checkbox" class="sr-only" value="espiaocego">
 						<div class="character-card">
+							<img src="${img("espiaocego.jpg", "axis-2-en.jpg")}" alt="" class="character-card-thumb">
 							<h3>👁️ Espião Cego</h3>
 							<span class="faction">Espião</span>
 							<p>Não conhece os outros espiões, mas é visto pelo Comandante</p>
@@ -1480,8 +1487,9 @@ document.addEventListener("DOMContentLoaded", () => {
 					</label>
 
 					<label class="character-option spy">
-						<input type="checkbox" value="agenteinvisivel">
+						<input type="checkbox" class="sr-only" value="agenteinvisivel">
 						<div class="character-card">
+							<img src="${img("agenteinvisivel.jpg", "axis-3-en.jpg")}" alt="" class="character-card-thumb">
 							<h3>👻 Agente Invisível</h3>
 							<span class="faction">Espião</span>
 							<p>Invisível ao Comandante, mas conhece os outros espiões</p>
@@ -1489,8 +1497,9 @@ document.addEventListener("DOMContentLoaded", () => {
 					</label>
 
 					<label class="character-option spy">
-						<input type="checkbox" value="comandantefalso">
+						<input type="checkbox" class="sr-only" value="comandantefalso">
 						<div class="character-card">
+							<img src="${img("comandantefalso.jpg", "axis-4.jpg")}" alt="" class="character-card-thumb">
 							<h3>👹 Comandante Falso</h3>
 							<span class="faction">Espião</span>
 							<p>Aparece como Comandante para o Guarda-Costas</p>
@@ -1498,8 +1507,9 @@ document.addEventListener("DOMContentLoaded", () => {
 					</label>
 
 					<label class="character-option neutral">
-						<input type="checkbox" value="desertor" id="mpModalDesertorCheck">
+						<input type="checkbox" class="sr-only" value="desertor" id="mpModalDesertorCheck">
 						<div class="character-card">
+							<img src="${img("desertor-ally.jpg", "ally-5.jpg")}" alt="" class="character-card-thumb">
 							<h3>🔄 Desertor (Par)</h3>
 							<span class="faction">Ambas Facções</span>
 							<p>1 Resistência + 1 Espião que podem trocar de lado a partir da 3ª rodada</p>
