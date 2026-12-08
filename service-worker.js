@@ -1,4 +1,4 @@
-const CACHE_NAME = "the-resistance-v18";
+const CACHE_NAME = "the-resistance-v19";
 
 // Detecta automaticamente o caminho base (funciona com GitHub Pages e localhost)
 const getBasePath = () => {

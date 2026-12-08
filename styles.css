@@ -3286,3 +3286,32 @@ body[data-theme="classic"] .tactical-hud-sticky {
 	width: 10.2cqw;
 	height: 10.2cqw;
 }
+
+/* Correções mobile: clip-path em texto quebrado e pan horizontal do carrossel */
+.highlight-text {
+	display: block;
+}
+
+@media (max-width: 767px) {
+	.manifesto-headline {
+		font-size: clamp(1.5rem, 6.6vw, 2.2rem);
+		max-width: 100%;
+	}
+
+	.highlight-text {
+		white-space: nowrap;
+	}
+
+	.cyl-stage {
+		touch-action: auto;
+		overscroll-behavior-x: contain;
+		-webkit-user-select: none;
+		user-select: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cyl-stage {
+		touch-action: auto;
+	}
+}
