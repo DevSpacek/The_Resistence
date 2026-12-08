@@ -431,7 +431,7 @@ document.addEventListener("DOMContentLoaded", () => {
 	// Cylinder Carousel 3D Engine (Scroll Scrub + Pointer Drag with Inertia + Mobile Scroll-Snap)
 	const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 	let lenis = null;
-	if (!reducedMotion && window.Lenis) {
+	if (false && !reducedMotion && window.Lenis) { // desativado: scroll nativo responde imediatamente
 		lenis = new Lenis({
 			duration: 1.1,
 			easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -550,7 +550,7 @@ document.addEventListener("DOMContentLoaded", () => {
 			if (heroBannerEl && heroMapImg) {
 				const hRect = heroBannerEl.getBoundingClientRect();
 				const targetHero = clamp01(-hRect.top / Math.max(1, hRect.height));
-				smoothHero += (targetHero - smoothHero) * 0.14;
+				smoothHero += (targetHero - smoothHero) * 0.35;
 				heroMapImg.style.transform = `scale(${(1.14 - smoothHero * 0.14).toFixed(4)})`;
 			}
 
@@ -558,7 +558,7 @@ document.addEventListener("DOMContentLoaded", () => {
 				const tRect = pinTrackEl.getBoundingClientRect();
 				const scrollable = Math.max(1, tRect.height - window.innerHeight);
 				const targetCyl = clamp01(-tRect.top / scrollable);
-				smoothCyl += (targetCyl - smoothCyl) * 0.12;
+				smoothCyl += (targetCyl - smoothCyl) * 0.3;
 				scrollAngle = -smoothCyl * 360;
 			}
 

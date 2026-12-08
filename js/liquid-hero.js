@@ -22,7 +22,7 @@
 
 		// Smooth Scroll (Lenis + GSAP if available, native fallback otherwise)
 		let lenis = null;
-		if (!reducedMotion && window.Lenis) {
+		if (false && !reducedMotion && window.Lenis) { // desativado: smoothing duplo causava atraso no scroll
 			lenis = new Lenis({
 				duration: 1.15,
 				easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -36,6 +36,9 @@
 				if (lenis) {
 					e.preventDefault();
 					lenis.scrollTo(manifestoEl, { offset: 0 });
+				} else {
+					e.preventDefault();
+					manifestoEl.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
 				}
 			});
 		}
@@ -553,8 +556,8 @@
 				(window.innerHeight * 0.84 - manRect.top) / Math.max(1, window.innerHeight * 0.52)
 			);
 
-			smoothHeroProg += (targetHero - smoothHeroProg) * (reducedMotion ? 1 : 0.14);
-			smoothManifestoProg += (targetMan - smoothManifestoProg) * (reducedMotion ? 1 : 0.14);
+			smoothHeroProg += (targetHero - smoothHeroProg) * (reducedMotion ? 1 : 1 - Math.pow(0.0005, dt));
+			smoothManifestoProg += (targetMan - smoothManifestoProg) * (reducedMotion ? 1 : 1 - Math.pow(0.0005, dt));
 
 			if (!reducedMotion) {
 				stageEl.style.transform = `scale(${(1.06 - smoothHeroProg * 0.12).toFixed(4)})`;
