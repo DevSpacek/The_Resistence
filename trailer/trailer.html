@@ -1,0 +1,61 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>The Resistance — Trailer</title>
+<style>
+*{margin:0;box-sizing:border-box}html,body{background:#000;overflow:hidden}
+#c{position:relative;width:1920px;height:1080px;overflow:hidden;background:#07060a;font-family:Impact,"Arial Narrow",sans-serif;color:#f3ead7}
+.l{position:absolute;inset:0;opacity:0}
+.bg{position:absolute;inset:-6%;background-size:cover;background-position:center}
+.shade{position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(0,0,0,.15),rgba(0,0,0,.85))}
+.t{position:absolute;left:0;right:0;text-align:center;text-transform:uppercase;letter-spacing:.04em}
+.big{font-size:150px;line-height:1}.mid{font-size:64px;letter-spacing:.2em;font-family:Arial,sans-serif;font-weight:700}
+.gold{color:#d9a93a}.red{color:#c8283a}
+.card{position:absolute;width:420px;height:600px;top:210px;background-size:cover;background-position:center;border:3px solid #d9a93a;box-shadow:0 30px 80px #000}
+.cap{position:absolute;width:420px;top:840px;text-align:center;font-size:46px;letter-spacing:.12em;text-transform:uppercase}
+.bar{position:absolute;left:0;height:14px}
+</style>
+<div id="c">
+ <div class="l" id="s1"><div class="bg" id="b1" style="background-image:url(../images_fantasy/main-background.jpg)"></div><div class="shade"></div>
+  <div class="t big" id="t1a" style="top:340px">Dois lados.</div><div class="t big red" id="t1b" style="top:500px">Nenhuma confiança.</div></div>
+ <div class="l" id="s2"><div class="bg" style="background-image:url(../images_back/mission-map.png);filter:brightness(.4)"></div><div class="shade"></div>
+  <img id="ta" src="../images_fantasy/token-ally.png" style="position:absolute;left:260px;top:250px;width:520px">
+  <img id="tx" src="../images_fantasy/token-axis.png" style="position:absolute;right:260px;top:250px;width:520px">
+  <div class="t big gold" id="t2" style="top:850px;font-size:110px">Resistência × Espiões</div></div>
+ <div class="l" id="s3"><div class="bg" style="background-image:url(../images_fantasy/main-background.jpg);filter:blur(18px) brightness(.3)"></div><div class="shade"></div><div id="cards"></div>
+  <div class="t mid gold" style="top:80px">7 personagens especiais</div></div>
+ <div class="l" id="s4"><div class="bg" style="background-image:url(../images_back/main-background.jpg);filter:brightness(.45)"></div><div class="shade"></div>
+  <div class="t big" id="t4a" style="top:300px">5 a 10 jogadores.</div><div class="t big gold" id="t4b" style="top:470px">Um celular.</div><div class="t big" id="t4c" style="top:640px">Uma mesa.</div></div>
+ <div class="l" id="s5" style="background:#07060a"><img id="lg" src="../icon-512.png" style="position:absolute;left:810px;top:170px;width:300px">
+  <div class="t big" id="t5a" style="top:520px;font-size:170px">The Resistance</div>
+  <div class="t mid gold" id="t5b" style="top:740px">Jogue agora no navegador</div>
+  <div class="t mid" id="t5c" style="top:850px;font-size:44px;opacity:.7">devspacek.github.io/The_Resistence</div></div>
+ <div class="l" id="fade" style="background:#000;z-index:9"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>1-Math.pow(1-cl(x),3);
+const chars=[["comandante","Comandante"],["assassino","Assassino"],["agenteinvisivel","Agente Invisível"],["espiaocego","Espião Cego"],["guardacostas","Guarda-costas"],["comandantefalso","Falso Comandante"],["desertor-ally","Desertor"]];
+$("cards").innerHTML=chars.map((c,i)=>`<div class="card" id="k${i}" style="background-image:url(../images_fantasy/${c[0]}.jpg)"></div><div class="cap" id="p${i}">${c[1]}</div>`).join("");
+const sc=[[0,3.5,"s1"],[3.5,6.5,"s2"],[6.5,11.5,"s3"],[11.5,14,"s4"],[14,17,"s5"]];
+function show(id,t,a,b){const e=$(id);e.style.opacity=cl((t-a)/.35)*cl((b-t)/.35)}
+function render(t){
+ sc.forEach(([a,b,id])=>{const e=$(id);e.style.opacity=(t>=a&&t<b)?cl((t-a)/.3)*cl((b-t)/.3):0});
+ $("b1").style.transform=`scale(${1+t*.03})`;
+ $("t1a").style.opacity=ease((t-.4)/.8);$("t1a").style.transform=`translateY(${(1-ease((t-.4)/.8))*60}px)`;
+ $("t1b").style.opacity=ease((t-1.6)/.8);$("t1b").style.transform=`translateY(${(1-ease((t-1.6)/.8))*60}px)`;
+ const u=t-3.5;
+ $("ta").style.transform=`translateX(${(1-ease(u/.9))*-600}px) scale(${1+u*.02})`;
+ $("tx").style.transform=`translateX(${(1-ease(u/.9))*600}px) scale(${1+u*.02})`;
+ $("t2").style.opacity=ease((u-.9)/.6);
+ const w=t-6.5;
+ chars.forEach((_,i)=>{const s=.35*i,x=ease((w-s)/.7),px=70+i*(420+ -0)*0; 
+  const cx=-500+((i)*(1920+420)/7); const pos=((cx+w*70)%2400+2400)%2400-480+0;
+  const k=$("k"+i),p=$("p"+i);k.style.left=pos+"px";p.style.left=pos+"px";
+  const o=x;k.style.opacity=o;p.style.opacity=o;k.style.transform=`scale(${.9+.1*x})`;});
+ const z=t-11.5;
+ ["t4a","t4b","t4c"].forEach((id,i)=>{const e=ease((z-i*.6)/.6);$(id).style.opacity=e;$(id).style.transform=`scale(${1.25-.25*e})`});
+ const y=t-14;
+ $("lg").style.opacity=ease(y/.6);$("lg").style.transform=`scale(${.7+.3*ease(y/.8)})`;
+ $("t5a").style.opacity=ease((y-.4)/.6);$("t5b").style.opacity=ease((y-1)/.6);$("t5c").style.opacity=ease((y-1.4)/.6)*.7;
+ $("fade").style.opacity=cl((t-16.5)/.5);
+}
+render(0);
+</script></html>
